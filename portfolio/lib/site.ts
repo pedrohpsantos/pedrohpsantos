@@ -13,7 +13,7 @@ export function urlFor(lang: Locale, page: Page, slug = "") {
   return paths[lang][page] + (page === "case" && slug ? slug + "/" : "");
 }
 export function pdfFor(lang: Locale) {
-  return lang === "pt" ? "/curriculo-pedro-santos.pdf" : "/resume-pedro-santos.pdf";
+  return lang === "pt" ? "/Curriculo_Pedro_Henrique_Pereira_Santos.pdf" : "/Resume_Pedro_Henrique_Pereira_Santos.pdf";
 }
 export function pageMeta(lang: Locale, page: Page, title?: string, description?: string, slug = ""): Metadata {
   const words = ui[lang];

@@ -14,8 +14,8 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = {
-    "pt": ("/curriculo/", "curriculo-pedro-santos.pdf"),
-    "en": ("/en/resume/", "resume-pedro-santos.pdf"),
+    "pt": ("/curriculo/", "Curriculo_Pedro_Henrique_Pereira_Santos.pdf"),
+    "en": ("/en/resume/", "Resume_Pedro_Henrique_Pereira_Santos.pdf"),
 }
 
 
@@ -40,7 +40,11 @@ def validate_pdf(path: Path, expected: dict) -> None:
     reader = PdfReader(path, strict=True)
     if len(reader.pages) != 1:
         raise ValueError(f"{path.name}: esperada 1 página; obtidas {len(reader.pages)}.")
-    text = compact(" ".join(page.extract_text() or "" for page in reader.pages))
+    raw = " ".join(page.extract_text() or "" for page in reader.pages)
+    # ATS parsers read the raw text: the full name must come out with its spaces, not glued together.
+    if expected["name"] not in " ".join(raw.split()):
+        raise ValueError(f"{path.name}: o nome não aparece com espaços no texto extraído.")
+    text = compact(raw)
     fragments = [compact(value) for value in expected["text"] if value.strip()]
     for phrase, fragment in zip((value for value in expected["text"] if value.strip()), fragments):
         if fragment not in text:

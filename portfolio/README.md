@@ -37,7 +37,7 @@ A prévia fica em [127.0.0.1:4173](http://127.0.0.1:4173/). Para escolher outra 
 ## Atualizar o conteúdo
 
 - [cases.mjs](content/cases.mjs) reúne textos, etapas de arquitetura, resultados, contexto da medição, disponibilidade e fontes fixadas em commits. O campo interno `evidence.gap` registra a lacuna específica de cada projeto. Os dados históricos declarados pelo autor em 29 de novembro de 2026 têm essa atribuição junto aos resultados.
-- [profile.mjs](content/profile.mjs) reúne formação, experiência e canais de contato. O [currículo público](public/curriculo-pedro-santos.pdf) é uma edição de uma página baseada nos documentos fornecidos pelo autor.
+- [profile.mjs](content/profile.mjs) reúne formação, experiência e canais de contato. O [currículo público](public/Curriculo_Pedro_Henrique_Pereira_Santos.pdf) é uma edição de uma página baseada nos documentos fornecidos pelo autor.
 - [page.tsx](app/page.tsx) contém a seleção editorial e os resumos curtos dos dois destaques. [Experiments.tsx](components/Experiments.tsx) define os experimentos e deriva os filtros das categorias cadastradas.
 - A [página de case](app/projetos/%5Bslug%5D/page.tsx) gera HTML para cada slug. Em uma mudança de slug, revise também os links de competências e os links do README de perfil.
 - A composição interativa da home usa o [desenho das três camadas](assets/hero.svg). As [capas](public/art/) são ilustrações vetoriais originais. O repositório inclui as licenças das [fontes locais](public/fonts/).

@@ -48,9 +48,10 @@ img,svg { display: block; }
 .credit,.head-nav,.head-links,.language-switch,.drawer-social,.footer-contacts,.pill,.orb { display: flex; align-items: center; }
 .credit { gap: .32em; min-height: 44px; width: max-content; white-space: nowrap; }
 .copyright { display: inline-block; font-size: 1.15em; }
-.credit-roll { position: relative; display: block; height: 1.5em; overflow: hidden; }
-.credit-roll span { display: block; line-height: 1.5; }
-.credit-roll span+span { position: absolute; inset: 100% auto auto 0; }
+.credit-roll { position: relative; display: grid; height: 1.5em; overflow: hidden; }
+.credit-roll span { grid-area: 1 / 1; display: block; line-height: 1.5; }
+/* Both labels share one grid cell, so the box is as wide as the longer one and nothing is clipped. */
+.credit-roll span+span { transform: translateY(100%); }
 .head-nav { gap: clamp(1rem,3.3vw,3.8rem); }
 .head-links { gap: clamp(1rem,2.45vw,2.6rem); }
 .head-links a,.language-switch a { position: relative; display: grid; place-items: center; min-height: 44px; }
@@ -311,6 +312,7 @@ html:has(dialog[open]) { overflow:hidden; }
 @media(prefers-reduced-motion:no-preference) {
   .credit-roll span,.copyright,.work-row h3,.head-links a::after { transition:transform .33s var(--ease); }
   .credit:hover .credit-roll span,.credit:focus-visible .credit-roll span { transform:translateY(-100%); }
+  .credit:hover .credit-roll span+span,.credit:focus-visible .credit-roll span+span { transform:translateY(0); }
   .credit:hover .copyright { transform:rotate(360deg); }
   .burger { transition:scale .4s cubic-bezier(.34,1.5,.64,1),opacity .23s,visibility .23s; }
   .feature-cover .evidence-cover { transition:transform .26s cubic-bezier(.2,.7,.2,1); }

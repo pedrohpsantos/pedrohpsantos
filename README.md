@@ -7,7 +7,7 @@
     <a href="https://pedrohpsantos.github.io/"><img src="https://img.shields.io/badge/Portfolio-455CE9?style=flat-square&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
     <a href="https://www.linkedin.com/in/pedrohpsant0s/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
     <a href="mailto:contato.pedrohpsantos@gmail.com"><img src="https://img.shields.io/badge/Email-1C1D20?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-    <a href="https://pedrohpsantos.github.io/resume-pedro-santos.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-1C1D20?style=flat-square&logo=readdotcv&logoColor=white" alt="Résumé" /></a>
+    <a href="https://pedrohpsantos.github.io/Resume_Pedro_Henrique_Pereira_Santos.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-1C1D20?style=flat-square&logo=readdotcv&logoColor=white" alt="Résumé" /></a>
   </p>
 </div>
 

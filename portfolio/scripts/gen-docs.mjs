@@ -13,7 +13,7 @@ const end = "<!-- gen:end -->";
 const user = "pedrohpsantos";
 const accent = "5A72F0";
 const site = profile.en.website;
-const pdf = `${site}resume-pedro-santos.pdf`;
+const pdf = `${site}Resume_Pedro_Henrique_Pereira_Santos.pdf`;
 const typing = [
   "Applied AI & LLMs · RAG · Agents · OCR",
   "Tech Lead of Fatura Aberta @ AI Residency (UnB/Eldorado)",
