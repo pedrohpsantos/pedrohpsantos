@@ -1,0 +1,78 @@
+.resume-page {
+  background: #eeefef;
+  color: #1c1d20;
+  padding: clamp(6rem, 12vw, 10rem) max(1rem, 4vw) clamp(3rem, 7vw, 7rem);
+}
+.cv-toolbar, .cv-document { max-width: 60rem; margin-inline: auto; }
+.cv-toolbar { display: flex; justify-content: flex-end; margin-bottom: 1.2rem; }
+.cv-toolbar a {
+  display: inline-flex; min-height: 44px; align-items: center; padding: .6rem 1.6rem;
+  background: #263abc; border-radius: 3rem; color: white; font-weight: 600;
+}
+.cv-sheet { background: #fff; padding: clamp(1.3rem, 5vw, 4.5rem); }
+.cv-sheet + .cv-sheet { margin-top: 1.25rem; }
+.cv-document h1, .cv-document h2, .cv-document h3, .cv-document p, .cv-document ul { margin: 0; }
+.cv-document h1 { font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: .99; letter-spacing: -.055em; font-weight: 570; }
+.cv-document p, .cv-document li { font-size: 1rem; line-height: 1.48; }
+.cv-document .cv-type { color: #293aa3; font-weight: 660; margin-bottom: .9rem; }
+.cv-heading .cv-headline { font-size: clamp(1.08rem, 2.2vw, 1.4rem); margin-top: 1rem; font-weight: 500; }
+.cv-contacts { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .8rem; color: #424653; font-size: .88rem; }
+.cv-document a { color: #293aa3; text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.cv-document .cv-bio { margin-top: 1.5rem; }
+.cv-document h2 {
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem); font-weight: 600; letter-spacing: -.035em;
+  line-height: 1.14; margin-bottom: 1rem; padding-bottom: .4rem; border-bottom: 1px solid #b5b7bc;
+}
+.cv-objective, .cv-section, .cv-lists { margin-top: 1.8rem; }
+.cv-sheet > .cv-section:first-child { margin-top: 0; }
+.cv-entry + .cv-entry { margin-top: 1.15rem; }
+.cv-entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: .15rem .75rem; flex-wrap: wrap; }
+.cv-entry-head > span { font-size: .85rem; color: #4b4d54; }
+.cv-document h3 { font-size: 1.08rem; font-weight: 650; line-height: 1.22; }
+.cv-document .cv-organization { color: #424653; margin-top: .15rem; margin-bottom: .25rem; font-weight: 500; }
+.cv-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; }
+.cv-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2rem; }
+.cv-lists .cv-section { margin: 0; }
+.cv-lists ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .18rem .7rem; }
+.cv-lists li { border-bottom: 1px solid #d6d7d9; }
+@media (max-width: 42rem) {
+  .cv-projects, .cv-lists { grid-template-columns: 1fr; }
+  .cv-entry-head { flex-direction: column; }
+}
+@page { size: A4; margin: 13mm 15mm; }
+@media print {
+  html:has(.resume-page), body:has(.resume-page) {
+    width: auto !important; height: auto !important; min-height: 0 !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fff !important;
+  }
+  body:has(.resume-page) > :not(:has(.resume-page)):not(.resume-page),
+  .site-frame:has(.resume-page) > :not(.resume-page),
+  body:has(.resume-page) .site-header, body:has(.resume-page) .site-footer,
+  body:has(.resume-page) .skip, body:has(.resume-page) .cv-toolbar,
+  body:has(.resume-page) [data-print-hide] { display: none !important; }
+  .site-frame:has(.resume-page) { min-height: 0 !important; overflow: visible !important; }
+  .resume-page, .cv-document, .cv-sheet {
+    display: block; width: auto; max-width: none; margin: 0; padding: 0;
+    background: white; color: #1c1d20; overflow: visible; transform: none;
+  }
+  .cv-sheet + .cv-sheet { margin-top: 0; break-before: page; }
+  .cv-document { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cv-document h1 { font-size: 27pt; line-height: 1.04; }
+  .cv-document p, .cv-document li { font-size: 9.8pt; line-height: 1.36; }
+  .cv-document .cv-type { font-size: 9pt; margin-bottom: 6pt; }
+  .cv-heading .cv-headline { font-size: 12pt; margin-top: 5pt; }
+  .cv-contacts { font-size: 8.7pt; gap: 2pt 8pt; margin-top: 5pt; }
+  .cv-document a { text-decoration: none; }
+  .cv-document .cv-bio { margin-top: 10pt; }
+  .cv-objective, .cv-section, .cv-lists { margin-top: 10pt; }
+  .cv-document h2 { font-size: 14pt; margin-bottom: 5pt; padding-bottom: 2.5pt; }
+  .cv-document h3 { font-size: 10.6pt; }
+  .cv-entry, .cv-project, .cv-lists > section { break-inside: avoid; }
+  .cv-entry + .cv-entry { margin-top: 7.5pt; }
+  .cv-entry-head { flex-direction: row; gap: 2pt 8pt; }
+  .cv-entry-head > span { font-size: 8.7pt; }
+  .cv-document .cv-organization { margin: 1.2pt 0 1.8pt; }
+  .cv-projects, .cv-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7pt 14pt; }
+  .cv-lists ul { gap: 1pt 5pt; }
+  .cv-lists li { border: 0; }
+}

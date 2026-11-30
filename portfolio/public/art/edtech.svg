@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="ed-title ed-desc">
+  <title id="ed-title">EdTech, o acervo de pesquisa</title>
+  <desc id="ed-desc">Capas de um artigo e de um conjunto de dados, separadores e folhas de revisão ocupam um arquivo acadêmico. Ilustração conceitual.</desc>
+  <defs>
+    <linearGradient id="room" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#eee5bf"/><stop offset=".6" stop-color="#d9c991"/><stop offset="1" stop-color="#c7b67c"/></linearGradient>
+    <linearGradient id="front" x2="1" y2=".55" gradientUnits="objectBoundingBox"><stop stop-color="#698067"/><stop offset=".55" stop-color="#435c49"/><stop offset="1" stop-color="#314839"/></linearGradient>
+    <linearGradient id="spine" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#354a39"/><stop offset="1" stop-color="#1e3329"/></linearGradient>
+    <linearGradient id="paper" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff7de"/><stop offset="1" stop-color="#e4d7ad"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2=".55" gradientUnits="objectBoundingBox"><stop stop-color="#eed279"/><stop offset=".65" stop-color="#bd994f"/><stop offset="1" stop-color="#ac8a48"/></linearGradient>
+    <pattern id="linen" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5h4M.5 0v4" stroke="#eee7c9" stroke-width=".45" opacity=".3"/></pattern>
+    <pattern id="paperline" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#a99b72" stroke-width=".8"/></pattern>
+    <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h8v8" fill="none" stroke="#516450" stroke-width=".7"/></pattern>
+    <radialGradient id="shade"><stop stop-color="#514831" stop-opacity=".43"/><stop offset="1" stop-color="#625737" stop-opacity="0"/></radialGradient>
+    <g id="folio" stroke-linejoin="round">
+      <path d="M2 1h119l6 5v170l-6 4H2Z" fill="#ae9f70" stroke="#8d805c" stroke-width="1.2"/>
+      <path d="m2 1 5-4h117l-3 5Zm119 1 5-4v173l-5 7Z" fill="url(#paperline)" stroke="#b9ad87" stroke-width="1.05"/>
+      <path d="M1 1h119v178H1Z" fill="url(#paper)" stroke="#8b8061" stroke-width="1.3"/>
+      <path d="M9 1v178" fill="none" stroke="#cabd94" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <path fill="url(#room)" d="M0 0h800v500H0z"/>
+  <path d="M0 426 800 230" stroke="#e5dab1" stroke-width="1.4" opacity=".9"/>
+  <ellipse cx="413" cy="398" rx="268" ry="55" fill="url(#shade)" transform="rotate(-9 413 398)"/>
+  <!-- The back and the dividers sit on the same shelf as the exposed folios. -->
+  <path d="m222 221 278-87 93 33-1 158-281 85-90-37Z" fill="#394c38" stroke="#2e402f" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="m224 219 278-83 77 28-279 85Z" fill="#526b4c" stroke="#a9ac74" stroke-width="1.5"/>
+  <g transform="matrix(1 -.29 -.08 1 258 150)">
+    <path d="M0 13h35l6-12h77l5 11h105v135H0Z" fill="#a8894a" stroke="#827039" stroke-width="1.4"/>
+    <path d="M4 18h218" stroke="#e4c574" stroke-width="1.5"/>
+  </g>
+  <g transform="matrix(1 -.29 -.14 1 286 109)">
+    <use href="#folio"/>
+    <path d="M19 15h92v49H19Z" fill="#d1c489" stroke="#9c956d"/>
+    <path d="M29 50V28h20v22m8 0V28h20v22m8 0V28h17v22" fill="none" stroke="#566b51" stroke-width="2.4"/>
+    <path d="M20 72h81m-81 7h67m-67 7h81m-81 11h44m-44 7h71" fill="none" stroke="#9b997c" stroke-width="2"/>
+  </g>
+  <g transform="matrix(1 -.29 .05 1 392 116)">
+    <use href="#folio"/>
+    <path d="M19 13h91v46H19Z" fill="url(#mesh)" stroke="#698061"/>
+    <path d="m21 51 17-11 9 4 15-17 10 7 14-12 11 4 11-9" fill="none" stroke="#52694c" stroke-width="2.3"/>
+    <path d="M19 70h87m-87 7h65m-65 12h84m-84 7h75m-75 7h83" stroke="#a19e7d" fill="none" stroke-width="2"/>
+  </g>
+  <g transform="matrix(1 -.29 -.05 1 275 204)">
+    <path d="M0 4h86l6-13h63l5 12h64v127H0Z" fill="#d7b866" stroke="#9c803f" stroke-width="1.4"/>
+    <path d="M6 10h212" stroke="#f0cf80" stroke-width="1.5"/>
+  </g>
+  <g transform="matrix(1 -.29 -.10 1 322 167)">
+    <use href="#folio"/>
+    <path d="M18 12h28v6H18Z" fill="#536d58"/>
+    <path d="M18 26h88m-88 6h61" fill="none" stroke="#68725b" stroke-width="2"/>
+    <path d="M19 44h87v57H19Z" fill="#d8d8b2" stroke="#a4ac89"/>
+    <g stroke="#8b9a79" stroke-width="1"><path d="M19 56h87M19 67h87M19 78h87M19 89h87M41 44v57M66 44v57M88 44v57"/></g>
+  </g>
+  <g transform="matrix(1 -.29 .05 1 440 166)">
+    <path d="M0 9h49l7-10h42l5 10h25v132H0Z" fill="#e9d89e" stroke="#bba677" stroke-width="1.4"/>
+    <path d="M8 18h112m-111 6h72" fill="none" stroke="#b6a169" stroke-width="1.8"/>
+  </g>
+  <path d="m224 225 85 31 3 150-85-36Z" fill="url(#spine)" stroke="#334532" stroke-width="1.5"/>
+  <path d="m223 227 85 31v146l-81-34Z" fill="url(#linen)"/>
+  <path d="m308 254 45-13 6-13 69-21 7 9 150-45 2 148-275 85Z" fill="url(#front)" stroke="#344936" stroke-width="1.6"/>
+  <path d="m308 254 45-13 6-13 69-21 7 9 150-45 2 148-275 85Z" fill="url(#linen)"/>
+  <path d="m318 264 34-10m87-26 137-41m-256 206 256-78" fill="none" stroke="#7c9171" stroke-width="1.4"/>
+  <g transform="matrix(1 -.303 .02 1 360 275)">
+    <rect width="113" height="46" rx="3" fill="#33472e" stroke="#8c8c56" stroke-width="1.2"/>
+    <rect x="1.5" y="-1" width="111" height="43" rx="3" fill="url(#gold)" stroke="#dbc47d" stroke-width="1.5"/>
+    <rect x="12" y="7" width="87" height="26" rx="1" fill="#e5dbb3" stroke="#9a8c59" stroke-width="2"/>
+    <g fill="#5b644b"><path d="M19 13h36v3H19zM19 22h58v2H19z"/><circle cx="6" cy="20" r="1.8"/><circle cx="106" cy="20" r="1.8"/></g>
+  </g>
+  <path d="m243 253 44 16m-44-10 44 16" stroke="#879270" stroke-width="1.1"/>
+</svg>
