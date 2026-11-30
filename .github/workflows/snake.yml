@@ -34,7 +34,11 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
-          cd dist
+          # dist/ is created by the action's container as root, so publish from a runner-owned copy.
+          publish="$RUNNER_TEMP/snake"
+          mkdir -p "$publish"
+          cp dist/github-snake.svg dist/github-snake-dark.svg "$publish"/
+          cd "$publish"
           git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
