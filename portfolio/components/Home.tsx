@@ -50,7 +50,7 @@ export function Home({lang}:{lang:Locale}) {
         <div className="hero-role"><ArrowDownRight aria-hidden="true" strokeWidth={1.4}/>
           <p>{words.occupation[0]}<br/>{words.occupation[1]}</p></div>
         <div className="marquee" aria-hidden="true"><div className="marquee-track">
-          {[0,1].map(copy => <div className="marquee-group" key={copy}>{[0,1].map(i => <span key={i}>{person.shortName} — </span>)}</div>)}
+          {[0,1].map(copy => <div className="marquee-group" key={copy}>{[0,1].map(i => <span key={i}>{person.shortName}</span>)}</div>)}
         </div></div>
         <PauseMotion pause={words.pause} play={words.play}/>
       </section>
