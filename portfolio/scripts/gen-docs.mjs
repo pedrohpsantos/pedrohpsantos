@@ -19,8 +19,17 @@ const typing = [
   "Tech Lead of Fatura Aberta @ AI Residency (UnB/Eldorado)",
   "Backend & AppSec · Python · FastAPI · TypeScript",
 ];
-// Technologies named in the LinkedIn stack or used in the listed projects and in this portfolio.
-const icons = "py,ts,java,c,fastapi,spring,react,nextjs,postgres,redis,docker,githubactions,terraform,gcp,cloudflare,linux,raspberrypi";
+// Same categories as the author's original profile README, plus what the projects added (Terraform, GCP, Cloudflare).
+const icons = [
+  ["Languages", "py,ts,js,java,c,cpp,rust"],
+  ["Backend & Web", "fastapi,nodejs,spring,react,nextjs,vite,tailwind"],
+  ["Data", "postgres,redis,sqlite,supabase,firebase"],
+  ["Infra & Tools", "docker,githubactions,terraform,gcp,cloudflare,linux,bash,git,raspberrypi"],
+];
+const aiBadges = [
+  ["LLMs", "openai"], ["RAG", "databricks"], ["Agents · Google ADK", "google"], ["Ollama", "ollama"],
+  ["Hugging Face", "huggingface"], ["Tesseract OCR", "googledocs"], ["Embeddings", "semanticweb"], ["Prompt engineering", "googlegemini"],
+];
 
 const q = value => encodeURIComponent(value);
 const cell = value => value.replaceAll("|", "\\|").replaceAll("\n", " ");
@@ -76,10 +85,15 @@ function work() {
 }
 
 function toolbox() {
+  const rows = icons.flatMap(([label, ids]) => [
+    "<tr>", `<td><b>${label}</b></td>`,
+    `<td><img src="https://skillicons.dev/icons?i=${ids}&theme=dark" height="40" alt="${ids.replaceAll(",", ", ")}" /></td>`, "</tr>",
+  ]);
+  const ai = aiBadges.map(([label, logo]) =>
+    `<img src="https://img.shields.io/badge/${q(label)}-0d1117?style=flat-square&logo=${logo}&logoColor=${accent}" alt="${label}" />`);
   return [
     "#### 🧰 Toolbox", "",
-    `<img src="https://skillicons.dev/icons?i=${icons}&perline=17&theme=dark" alt="${icons.replaceAll(",", ", ")}" />`, "",
-    `<sub>**AI:** ${profile.en.readme.ai}</sub>`,
+    "<table>", ...rows, "<tr>", "<td><b>AI</b></td>", "<td>", ...ai, "</td>", "</tr>", "</table>",
   ].join("\n");
 }
 

@@ -27,7 +27,7 @@ function Globe() {
 }
 export function Home({lang}:{lang:Locale}) {
   // The portrait is the LCP element: start it from <head>, ahead of the framework scripts.
-  preload("/portrait/pedro-400.avif", { as: "image", type: "image/avif", fetchPriority: "high" });
+  preload("/portrait/pedro-photo-400.avif", { as: "image", type: "image/avif", fetchPriority: "high" });
   const person = profile[lang];
   const words = ui[lang];
   const projects = cases.map((entry, index) => ({slug:entry.slug, ...entry[lang], coverData: coverOf(entry[lang], index)}));
@@ -41,8 +41,8 @@ export function Home({lang}:{lang:Locale}) {
         <h1 className="sr-only" id="hero-name">{person.name}</h1>
         <div className="hero-photo">
           {/* Native picture selects a locally encoded format and preserves the photographic cutout. */}
-          <picture><source type="image/avif" srcSet="/portrait/pedro-400.avif"/>
-            <Image src="/portrait/pedro-400.webp" alt="" width={400} height={368} loading="eager" fetchPriority="high" unoptimized/>
+          <picture><source type="image/avif" srcSet="/portrait/pedro-photo-400.avif"/>
+            <Image src="/portrait/pedro-photo-400.webp" alt="" width={400} height={400} loading="eager" fetchPriority="high" unoptimized/>
           </picture>
         </div>
         <div className="hero-location"><span>{words.based}<br/>{words.city}<small className="hero-coords">{words.coords}</small></span><Globe/></div>

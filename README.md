@@ -79,9 +79,37 @@ Distributed control of three elevator cars on Raspberry Pi and ESP32: TCP/IP, ad
 
 #### 🧰 Toolbox
 
-<img src="https://skillicons.dev/icons?i=py,ts,java,c,fastapi,spring,react,nextjs,postgres,redis,docker,githubactions,terraform,gcp,cloudflare,linux,raspberrypi&perline=17&theme=dark" alt="py, ts, java, c, fastapi, spring, react, nextjs, postgres, redis, docker, githubactions, terraform, gcp, cloudflare, linux, raspberrypi" />
-
-<sub>**AI:** LLMs · RAG · agents (Google ADK) · OCR · Ollama · embeddings · evaluation harnesses</sub>
+<table>
+<tr>
+<td><b>Languages</b></td>
+<td><img src="https://skillicons.dev/icons?i=py,ts,js,java,c,cpp,rust&theme=dark" height="40" alt="py, ts, js, java, c, cpp, rust" /></td>
+</tr>
+<tr>
+<td><b>Backend & Web</b></td>
+<td><img src="https://skillicons.dev/icons?i=fastapi,nodejs,spring,react,nextjs,vite,tailwind&theme=dark" height="40" alt="fastapi, nodejs, spring, react, nextjs, vite, tailwind" /></td>
+</tr>
+<tr>
+<td><b>Data</b></td>
+<td><img src="https://skillicons.dev/icons?i=postgres,redis,sqlite,supabase,firebase&theme=dark" height="40" alt="postgres, redis, sqlite, supabase, firebase" /></td>
+</tr>
+<tr>
+<td><b>Infra & Tools</b></td>
+<td><img src="https://skillicons.dev/icons?i=docker,githubactions,terraform,gcp,cloudflare,linux,bash,git,raspberrypi&theme=dark" height="40" alt="docker, githubactions, terraform, gcp, cloudflare, linux, bash, git, raspberrypi" /></td>
+</tr>
+<tr>
+<td><b>AI</b></td>
+<td>
+<img src="https://img.shields.io/badge/LLMs-0d1117?style=flat-square&logo=openai&logoColor=5A72F0" alt="LLMs" />
+<img src="https://img.shields.io/badge/RAG-0d1117?style=flat-square&logo=databricks&logoColor=5A72F0" alt="RAG" />
+<img src="https://img.shields.io/badge/Agents%20%C2%B7%20Google%20ADK-0d1117?style=flat-square&logo=google&logoColor=5A72F0" alt="Agents · Google ADK" />
+<img src="https://img.shields.io/badge/Ollama-0d1117?style=flat-square&logo=ollama&logoColor=5A72F0" alt="Ollama" />
+<img src="https://img.shields.io/badge/Hugging%20Face-0d1117?style=flat-square&logo=huggingface&logoColor=5A72F0" alt="Hugging Face" />
+<img src="https://img.shields.io/badge/Tesseract%20OCR-0d1117?style=flat-square&logo=googledocs&logoColor=5A72F0" alt="Tesseract OCR" />
+<img src="https://img.shields.io/badge/Embeddings-0d1117?style=flat-square&logo=semanticweb&logoColor=5A72F0" alt="Embeddings" />
+<img src="https://img.shields.io/badge/Prompt%20engineering-0d1117?style=flat-square&logo=googlegemini&logoColor=5A72F0" alt="Prompt engineering" />
+</td>
+</tr>
+</table>
 
 #### 📈 Activity
 

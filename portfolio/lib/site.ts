@@ -18,7 +18,7 @@ export function pdfFor(lang: Locale) {
 export function pageMeta(lang: Locale, page: Page, title?: string, description?: string, slug = ""): Metadata {
   const words = ui[lang];
   const heading = title ?? (page === "home" || page === "case" ? words.siteName : words[page]);
-  const full = page === "home" ? words.siteName : heading + " — Pedro Santos";
+  const full = page === "home" ? words.siteName : heading + " — Pedro Henrique";
   const desc = description ?? profile[lang].headline;
   return {
     metadataBase: siteOrigin, title: full, description: desc, robots: { index: Boolean(publicOrigin), follow: true },
@@ -27,7 +27,7 @@ export function pageMeta(lang: Locale, page: Page, title?: string, description?:
       languages: { "pt-BR": urlFor("pt", page, slug), en: urlFor("en", page, slug), "x-default": urlFor("pt", page, slug) },
     },
     openGraph: { title: full, description: desc, locale: lang === "pt" ? "pt_BR" : "en_US", type: "website",
-      images: [{ url: "/portrait/social.jpg", width: 1200, height: 630, alt: "Pedro Santos" }] },
+      images: [{ url: "/portrait/social.jpg", width: 1200, height: 630, alt: "Pedro Henrique" }] },
     icons: { icon: "/marca.svg" },
   };
 }

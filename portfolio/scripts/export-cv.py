@@ -38,8 +38,8 @@ def source_models() -> dict:
 
 def validate_pdf(path: Path, expected: dict) -> None:
     reader = PdfReader(path, strict=True)
-    if not 1 <= len(reader.pages) <= 2:
-        raise ValueError(f"{path.name}: esperadas 1–2 páginas; obtidas {len(reader.pages)}.")
+    if len(reader.pages) != 1:
+        raise ValueError(f"{path.name}: esperada 1 página; obtidas {len(reader.pages)}.")
     text = compact(" ".join(page.extract_text() or "" for page in reader.pages))
     fragments = [compact(value) for value in expected["text"] if value.strip()]
     for phrase, fragment in zip((value for value in expected["text"] if value.strip()), fragments):

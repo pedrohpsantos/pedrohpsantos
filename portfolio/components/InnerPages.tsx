@@ -18,8 +18,8 @@ export type ProjectRoute = { params: Promise<{ slug: string }> };
 
 function Portrait({ className }: { className: string }) {
   return <picture className={className}>
-    <source srcSet="/portrait/pedro-400.avif" type="image/avif" />
-    <Image src="/portrait/pedro-400.webp" width={400} height={368} unoptimized loading="eager" alt="Pedro Santos" />
+    <source srcSet="/portrait/pedro-photo-400.avif" type="image/avif" />
+    <Image src="/portrait/pedro-photo-400.webp" width={400} height={400} unoptimized loading="eager" alt="Pedro Henrique" />
   </picture>;
 }
 

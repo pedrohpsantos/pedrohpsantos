@@ -1,6 +1,6 @@
 const identity = {
   name: "Pedro Henrique Pereira Santos",
-  shortName: "Pedro Santos",
+  shortName: "Pedro Henrique",
   email: "contato.pedrohpsantos@gmail.com",
   github: "https://github.com/pedrohpsantos",
   linkedin: "https://www.linkedin.com/in/pedrohpsant0s/",
@@ -21,7 +21,7 @@ export const profile = {
       certifications: "Certificações", languages: "Idiomas", skills: "Competências", stack: "Tecnologias",
       projects: "Projetos selecionados", now: "Agora", role: "Papel", result: "Resultado ou escopo",
       project: "Projeto", setup: "Como executar este portfólio", pdfPt: "Currículo em português",
-      pdfEn: "Currículo em inglês", objective: "Objetivo",
+      pdfEn: "Currículo em inglês", objective: "Objetivo", teaching: "Monitor de graduação", and: "e", profileLabel: "Perfil",
     },
     stack: [...stack, "Agentes"],
     headline: "Engenharia de Software @ UnB | IA Aplicada & LLMs | Estudante na Residência em IA (UnB/Eldorado) | RAG · Agentes · OCR | Python · FastAPI · TypeScript | Backend & AppSec",
@@ -77,7 +77,7 @@ export const profile = {
       certifications: "Certifications", languages: "Languages", skills: "Skills", stack: "Technology stack",
       projects: "Selected projects", now: "Now", role: "Role", result: "Result or scope",
       project: "Project", setup: "Run this portfolio locally", pdfPt: "Résumé in Portuguese",
-      pdfEn: "Résumé in English", objective: "Objective",
+      pdfEn: "Résumé in English", objective: "Objective", teaching: "Teaching Assistant", and: "and", profileLabel: "Profile",
     },
     stack: [...stack, "Agents"],
     headline: "Software Engineering @ UnB | Applied AI & LLMs | AI Residency Student (UnB/Eldorado) | RAG · Agents · OCR | Python · FastAPI · TypeScript | Backend & AppSec",
@@ -132,7 +132,6 @@ export const profile = {
         { label: "EcoTrip", url: "https://github.com/pedrohpsantos/Ecotrip", note: "carbon-footprint agent" },
         { label: "eda1", url: "https://github.com/pedrohpsantos/eda1", note: "Data Structures 1 in C" },
       ],
-      ai: "LLMs · RAG · agents (Google ADK) · OCR · Ollama · embeddings · evaluation harnesses",
       offShort: ["🪟 WSL-Alpine inside Windows 11", "☕ coffee & rock", "🏴‍☠️ CTF in training"],
     },
     pillars: [

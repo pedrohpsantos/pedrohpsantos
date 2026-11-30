@@ -4,24 +4,10 @@ import { SiteFrame } from "./SiteFrame";
 import "./resume.css";
 
 type Entry = { title: string; org: string; period: string; body: string };
-
-function Entries({ title, entries }: { title: string; entries: Entry[] }) {
-  return (
-    <section className="cv-section">
-      <h2>{title}</h2>
-      {entries.map(entry => (
-        <div className="cv-entry" key={`${entry.org}-${entry.title}`}>
-          <div className="cv-entry-head"><h3>{entry.title}</h3><span>{entry.period}</span></div>
-          <p className="cv-organization">{entry.org}</p>
-          <p>{entry.body}</p>
-        </div>
-      ))}
-    </section>
-  );
-}
+type ListEntry = { title: string; values: string[] };
 
 export function Resume({ locale }: { locale: Locale }) {
-  const { person, labels, contacts, projects, lists } = resumeModel(locale);
+  const { person, labels, contacts, experience, projects, lists } = resumeModel(locale);
   const pdf = pdfFor(locale);
   return (
     <SiteFrame lang={locale} page="resume"><main className="resume-page" id="conteudo">
@@ -29,7 +15,6 @@ export function Resume({ locale }: { locale: Locale }) {
       <article className="cv-document" aria-label={labels.resume}>
         <div className="cv-sheet">
           <header className="cv-heading">
-            <p className="cv-type">{labels.resume}</p>
             <h1>{person.name}</h1>
             <p className="cv-headline">{person.headline}</p>
             <div className="cv-contacts">
@@ -37,26 +22,44 @@ export function Resume({ locale }: { locale: Locale }) {
               {contacts.map(contact => <a key={contact.url} href={contact.url} rel="noopener noreferrer">{contact.label}</a>)}
             </div>
           </header>
-          <p className="cv-bio">{person.bio}</p>
-          <section className="cv-objective"><h2>{labels.objective}</h2><p>{person.objective}</p></section>
-          <Entries title={labels.experience} entries={person.experience} />
-        </div>
-        <div className="cv-sheet">
-          <Entries title={labels.education} entries={person.education} />
+          <section className="cv-section">
+            <h2>{labels.profileLabel}</h2>
+            <p>{person.intro}</p>
+            <p className="cv-objective"><strong>{labels.objective}:</strong> {person.objective}</p>
+          </section>
+          <section className="cv-section">
+            <h2>{labels.experience}</h2>
+            {(experience as Entry[]).map(entry => (
+              <div className="cv-entry" key={`${entry.org}-${entry.title}`}>
+                <div className="cv-entry-head"><h3>{entry.title}</h3><span>{entry.period}</span></div>
+                <p className="cv-organization">{entry.org}</p>
+                <p>{entry.body}</p>
+              </div>
+            ))}
+          </section>
+          <section className="cv-section">
+            <h2>{labels.education}</h2>
+            <ul className="cv-education">
+              {(person.education as Entry[]).map(entry => (
+                <li key={entry.title}><span><strong>{entry.title}</strong> · {entry.org}</span><span>{entry.period}</span></li>
+              ))}
+            </ul>
+          </section>
           <section className="cv-section">
             <h2>{labels.projects}</h2>
             <div className="cv-projects">
               {projects.map(project => (
                 <div className="cv-project" key={project.url}>
-                  <h3><a href={project.url} rel="noopener noreferrer">{project.title}</a></h3>
-                  <p className="cv-organization">{project.position}</p><p>{project.summary}</p>
+                  <h3><a href={project.url} rel="noopener noreferrer">{project.title}</a> <span>· {project.position}</span></h3>
+                  <p>{project.summary}</p>
+                  <p className="cv-highlight">{project.highlight}</p>
                 </div>
               ))}
             </div>
           </section>
-          <div className="cv-lists">
-            {lists.map(list => <section className="cv-section" key={list.title}><h2>{list.title}</h2><ul>{list.values.map((v: string) => <li key={v}>{v}</li>)}</ul></section>)}
-          </div>
+          <section className="cv-section cv-lists">
+            {(lists as ListEntry[]).map(list => <p key={list.title}><strong>{list.title}:</strong> {list.values.join(" · ")}</p>)}
+          </section>
         </div>
       </article>
     </main></SiteFrame>

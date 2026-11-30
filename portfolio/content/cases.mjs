@@ -418,6 +418,26 @@ const cards = {
   elevadores: { tagline: 'Distributed control of three elevator cars on Raspberry Pi and ESP32: TCP/IP, adapted MODBUS with CRC-16/ARC and reconnection.', highlight: 'Co-authored with Carlos on an academic test bench' },
 };
 
+// Same one-line cards in Portuguese, used by the Portuguese résumé.
+const cardsPt = {
+  'fatura-aberta': { tagline: 'Verificador auditável de contas de luz residenciais: OCR, RAG sobre normas do setor elétrico e motor de regras com tabelas tarifárias versionadas.', highlight: '< 45 s de conferência média em teste guiado local (cerca de 14 min antes)' },
+  'conform-ia': { tagline: 'Plataforma open source de conformidade documental para a Consulta Pública BNDES nº 01/2025: filas assíncronas, revisão Maker-Checker e trilha de auditoria append-only.', highlight: '450 dossiês sintéticos no piloto interno · p95 de 41 s' },
+  edtech: { tagline: 'Plataforma acadêmica de pesquisa com Spring Boot, React e Terraform na GCP, com testes E2E, de carga, de mutação e de segurança.', highlight: '≈ 38 usuários ativos em um semestre de piloto' },
+  'ailab-facial': { tagline: 'Totem de presença por reconhecimento facial para um makerspace universitário: pgvector, detecção de ataque de apresentação e RLS por papel.', highlight: 'FAR 0,4% · FRR 3,2% no limiar cosseno de 0,62 (avaliação controlada)' },
+  evidencia: { tagline: 'Extensão Chrome (MV3) que separa legendas do YouTube em alegações e busca checagens publicadas, com LLM local.', highlight: '93,5% de acurácia · macro-F1 0,93 no Fake.br (experimento de classificação linguística)' },
+  elevadores: { tagline: 'Controle distribuído de três elevadores com Raspberry Pi e ESP32: TCP/IP, MODBUS adaptado com CRC-16/ARC e reconexão.', highlight: 'Coautoria com Carlos em bancada acadêmica' },
+};
+
+// Illustrations shown inside the evidence covers. A case without one keeps the data-only cover.
+const art = {
+  'fatura-aberta': '/art/receipt.svg',
+  'conform-ia': '/art/conform.svg',
+  edtech: '/art/edtech.svg',
+  'ailab-facial': '/art/ailab-facial.svg',
+  evidencia: '/art/evidencia.svg',
+  elevadores: '/art/elevadores.svg',
+};
+
 // How each case can be seen today. It selects the call to action and never implies a public demo that does not exist.
 // request: demo on request · local: reproducible locally · live: public site · closed: closed pilot · code: repository only.
 const demos = {
@@ -430,11 +450,13 @@ const demos = {
 };
 
 // Identity, source URLs and artwork are shared by both versions of a project.
-export const cases = portuguese.map(({ slug, ...pt }) => {
+export const cases = portuguese.map(({ slug, ...ptBase }) => {
+  const pt = { ...ptBase, card: cardsPt[slug], art: art[slug] };
   const { sourceLabels, ...translation } = english[slug];
   const en = {
     ...translation,
     card: cards[slug],
+    art: art[slug],
     stack: slug === 'elevadores' ? ['Python', 'TCP/IP', 'Adapted MODBUS RTU', 'Raspberry Pi', 'ESP32', 'PID'] : pt.stack,
     repo: pt.repo,
     sources: pt.sources.map(({ url }, index) => ({ label: sourceLabels[index], url })),

@@ -1,4 +1,4 @@
-# Portfólio de Pedro Santos
+# Portfólio de Pedro Henrique
 
 Portfólio em português de Pedro Henrique Pereira Santos, estudante de Engenharia de Software na Universidade de Brasília. A home apresenta seis estudos de caso. Cada projeto tem uma página com decisões técnicas, contribuição individual, limites da avaliação e links para a implementação.
 
