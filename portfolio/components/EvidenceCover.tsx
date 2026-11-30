@@ -12,13 +12,15 @@ export type CoverData = {
   art?: string;
 };
 
+import { withBase } from "../lib/base";
+
 const tones = ["blue", "ink", "sand"] as const;
 
 export function EvidenceCover({ cover, total }: { cover: CoverData; total: number }) {
   const tone = tones[cover.index % tones.length];
   return <div className={`evidence-cover tone-${tone}${cover.art ? " has-art" : ""}`} aria-hidden="true">
     {/* eslint-disable-next-line @next/next/no-img-element -- static export, decorative SVG illustration */}
-    {cover.art && <img className="ec-art" src={cover.art} alt="" loading="lazy" decoding="async" />}
+    {cover.art && <img className="ec-art" src={withBase(cover.art)} alt="" loading="lazy" decoding="async" />}
     <div className="ec-top"><span>{String(cover.index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span><span>{cover.category}</span></div>
     <p className="ec-title">{cover.title}</p>
     <ol className="ec-flow">{cover.steps.map(step => <li key={step}>{step}</li>)}</ol>

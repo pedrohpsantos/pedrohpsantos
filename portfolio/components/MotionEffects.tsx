@@ -13,6 +13,12 @@ export function MotionEffects() {
     const checkHeader = () => root.toggleAttribute("data-scrolled", window.scrollY > 105);
     checkHeader();
     window.addEventListener("scroll", checkHeader, { passive: true });
+    // The name marquee and the globe only animate while the hero is on screen.
+    const hero = document.querySelector<HTMLElement>(".hero");
+    const heroWatch = hero && "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => root.toggleAttribute("data-hero-hidden", !entry.isIntersecting))
+      : undefined;
+    if (hero) heroWatch?.observe(hero);
     async function configure() {
       const ticket = ++generation;
       dispose?.();
@@ -26,30 +32,61 @@ export function MotionEffects() {
       const lenis = new Lenis({ autoRaf: false, smoothWheel: true, syncTouch: false, anchors: true,
         prevent: node => node.closest("dialog") !== null });
       const update = (seconds: number) => { if (!document.hidden) lenis.raf(seconds * 1000); };
-      gsap.ticker.add(update);
+      // The Lenis loop only runs while the visitor is scrolling: it sleeps after 1.2 s without input and wakes on the next one,
+      // so an idle page does no per-frame work.
+      let awake = false;
+      let sleepTimer: ReturnType<typeof setTimeout> | undefined;
+      const rest = () => {
+        if (lenis.isScrolling) { sleepTimer = setTimeout(rest, 400); return; }
+        gsap.ticker.remove(update);
+        awake = false;
+      };
+      const wake = () => {
+        if (!awake) {
+          awake = true;
+          lenis.raf(gsap.ticker.time * 1000); // reset Lenis's clock so the first frame after a pause is not one huge step
+          gsap.ticker.add(update);
+        }
+        clearTimeout(sleepTimer);
+        sleepTimer = setTimeout(rest, 1200);
+      };
+      const inputs = ["wheel", "touchstart", "keydown", "scroll"] as const;
+      inputs.forEach(name => window.addEventListener(name, wake, { passive: true }));
+      wake();
       lenis.on("scroll", ScrollTrigger.update);
+      root.setAttribute("data-motion-on", "");
       const marquee = document.querySelector<HTMLElement>(".marquee-track");
       const rolling = marquee?.getAnimations()[0];
       let direction = 1;
+      let rate = 1;
       let settle: ReturnType<typeof setTimeout> | undefined;
+      // Changing the playback rate re-syncs the compositor animation, so only do it when the speed really changes.
+      const setRate = (next: number, force = false) => {
+        if (!rolling || (!force && Math.abs(next - rate) < .15)) return;
+        rate = next;
+        rolling.updatePlaybackRate(next);
+      };
       const magnets: (() => void)[] = [];
       const ctx = gsap.context(() => {});
       dispose = () => {
         clearTimeout(settle);
+        clearTimeout(sleepTimer);
+        inputs.forEach(name => window.removeEventListener(name, wake));
         rolling?.updatePlaybackRate(1);
         magnets.forEach(remove=>remove());
         ctx.revert();
         gsap.ticker.remove(update);
         lenis.destroy();
+        root.removeAttribute("data-motion-on");
       };
       // Each step runs in its own task so setup never becomes one long main-thread block.
       const steps: (() => void)[] = [
         () => {
           if (rolling) ScrollTrigger.create({ start: 0, end: "max", onUpdate: self => {
             direction = self.direction;
-            rolling.updatePlaybackRate(direction * (1 + Math.min(2.7, Math.abs(self.getVelocity()) / 1100)));
+            setRate(direction * (1 + Math.min(2.7, Math.abs(self.getVelocity()) / 1100)));
             clearTimeout(settle);
-            settle = setTimeout(() => rolling.updatePlaybackRate(direction), 130);
+            settle = setTimeout(() => setRate(direction, true), 130);
           } });
         },
         () => {
@@ -114,6 +151,9 @@ export function MotionEffects() {
       reduced.removeEventListener("change",restart);
       window.removeEventListener("portfolio-motion-change",restart);
       window.removeEventListener("scroll",checkHeader);
+      heroWatch?.disconnect();
+      root.removeAttribute("data-hero-hidden");
+      root.removeAttribute("data-motion-on");
       root.removeAttribute("data-scrolled");
       root.removeAttribute("data-motion-paused");
     };

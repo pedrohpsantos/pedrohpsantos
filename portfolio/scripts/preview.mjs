@@ -8,6 +8,8 @@ import { createGzip } from "node:zlib";
 
 const root = fileURLToPath(new URL("../out/", import.meta.url));
 const port = Number(process.argv[2] ?? 4173);
+// Serve under the published prefix (for example /pedrohpsantos) the way GitHub Pages does for a project site.
+const base = (process.env.PORTFOLIO_BASE_PATH ?? "").replace(/\/+$/, "");
 const types = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8", ".txt": "text/plain; charset=utf-8",
@@ -43,6 +45,10 @@ const server = createServer(async (request, response) => {
     if (pathname.includes("\\") || pathname.includes(":") || /[\u0000-\u001f]/.test(pathname)) {
       response.writeHead(400).end();
       return;
+    }
+    if (base) {
+      if (pathname === base) { response.writeHead(301, { Location: base + "/" }).end(); return; }
+      pathname = pathname.startsWith(base + "/") ? pathname.slice(base.length) : "/__outside-base__";
     }
     let file = path.resolve(root, "." + pathname);
     const relative = path.relative(root, file);

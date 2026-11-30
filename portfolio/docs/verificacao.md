@@ -53,6 +53,22 @@ Só no Chromium: 117 paradas de Tab, todas com foco visível. Sem JavaScript, H1
 
 JS 140,6 KiB; CSS 6,8 KiB (home) e 9,5 KiB (case); fonte 43,8 KiB. GSAP e Lenis (≈ 46 KiB) carregam depois do `load`, em tarefas curtas, acima da meta de 40 KiB para motion. Isso foi aceito como custo do estilo de referência.
 
+## Animações e desempenho (30/11/2026)
+
+Medido em Chromium 156 com a CPU 4× mais lenta e renderização por software, sobre o build com prefixo. Compare as linhas entre si; os valores absolutos num aparelho real são melhores. Mediana de 3 execuções. Scripts: `scripts/bench-scroll.py` e `scripts/bench-pointer.py`.
+
+| Cenário | Quadro médio | p95 | Quadros > 50 ms | Rasterização | Quadros longos (LoAF) |
+| --- | --- | --- | --- | --- | --- |
+| Rolagem desktop, antes | 40,1 ms | 83,4 ms | 95 | 36,3 s | 77 |
+| Rolagem desktop, depois | 16,7 ms | 16,8 ms | 0 | 1,0 s | 0 |
+| Rolagem mobile, depois | 16,7 ms | 16,7 ms | 0 | 0,4 s | 0 |
+| Mouse (lista, cards, botão), antes | 21,8 ms | 50,0 ms | 15 | – | – |
+| Mouse (lista, cards, botão), depois | 16,8 ms | 16,8 ms | 0 | – | – |
+
+Causas encontradas (cada uma isolada por variante): a galeria de capas, a faixa do nome e o globo repintavam o hero a cada quadro, porque o grão com `mix-blend-mode` e o filtro CSS obrigavam o navegador a recompor tudo; a prévia que segue o cursor montava uma capa nova a cada linha e reiniciava uma transição CSS a cada movimento. O JS de movimento (GSAP e Lenis) pesava pouco.
+
+O que mudou: camadas próprias (`will-change`) para galeria, curva, palavras e botões magnéticos apenas enquanto o movimento está ativo; `contain` na galeria e nas capas; grão do hero sem blend e filtro assado na foto; faixa e globo pausados fora da tela; laço do Lenis que dorme parado; taxa da faixa atualizada só quando muda; prévia com todas as capas montadas e movimento por interpolação.
+
 ## Pendências aceitas
 
 - Motion acima da meta de 40 KiB.

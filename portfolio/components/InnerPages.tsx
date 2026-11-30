@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { cases } from "../content/cases.mjs";
 import { profile, ui } from "../content/profile.mjs";
 import { type Locale, pageMeta, pdfFor, urlFor } from "../lib/site";
+import { withBase } from "../lib/base";
 import { SiteFrame } from "./SiteFrame";
 import { ArchitectureDiagram, ReadingProgress } from "./CaseExtras";
 import { Experiments } from "./Experiments";
@@ -18,8 +19,8 @@ export type ProjectRoute = { params: Promise<{ slug: string }> };
 
 function Portrait({ className }: { className: string }) {
   return <picture className={className}>
-    <source srcSet="/portrait/pedro-photo-400.avif" type="image/avif" />
-    <Image src="/portrait/pedro-photo-400.webp" width={400} height={400} unoptimized loading="eager" alt="Pedro Henrique" />
+    <source srcSet={withBase("/portrait/pedro-photo-400.avif")} type="image/avif" />
+    <Image src={withBase("/portrait/pedro-photo-400.webp")} width={400} height={400} unoptimized loading="eager" alt="Pedro Henrique" />
   </picture>;
 }
 

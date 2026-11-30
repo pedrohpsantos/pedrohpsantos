@@ -2,18 +2,18 @@
 
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:455ce9&height=170&section=header&text=Pedro%20Henrique%20Santos&fontSize=44&fontColor=ffffff&fontAlignY=34&animation=fadeIn" alt="Pedro Henrique Santos" width="100%" />
-  <a href="https://pedrohpsantos.github.io/"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=2800&pause=1200&color=5A72F0&background=00000000&center=true&vCenter=true&width=640&lines=Applied%20AI%20%26%20LLMs%20%C2%B7%20RAG%20%C2%B7%20Agents%20%C2%B7%20OCR;Tech%20Lead%20of%20Fatura%20Aberta%20%40%20AI%20Residency%20(UnB%2FEldorado);Backend%20%26%20AppSec%20%C2%B7%20Python%20%C2%B7%20FastAPI%20%C2%B7%20TypeScript" alt="Applied AI & LLMs · RAG · Agents · OCR · Tech Lead of Fatura Aberta @ AI Residency (UnB/Eldorado) · Backend & AppSec · Python · FastAPI · TypeScript" /></a>
+  <a href="https://pedrohpsantos.github.io/pedrohpsantos/"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=2800&pause=1200&color=5A72F0&background=00000000&center=true&vCenter=true&width=640&lines=Applied%20AI%20%26%20LLMs%20%C2%B7%20RAG%20%C2%B7%20Agents%20%C2%B7%20OCR;Tech%20Lead%20of%20Fatura%20Aberta%20%40%20AI%20Residency%20(UnB%2FEldorado);Backend%20%26%20AppSec%20%C2%B7%20Python%20%C2%B7%20FastAPI%20%C2%B7%20TypeScript" alt="Applied AI & LLMs · RAG · Agents · OCR · Tech Lead of Fatura Aberta @ AI Residency (UnB/Eldorado) · Backend & AppSec · Python · FastAPI · TypeScript" /></a>
   <p>
-    <a href="https://pedrohpsantos.github.io/"><img src="https://img.shields.io/badge/Portfolio-455CE9?style=flat-square&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
+    <a href="https://pedrohpsantos.github.io/pedrohpsantos/"><img src="https://img.shields.io/badge/Portfolio-455CE9?style=flat-square&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
     <a href="https://www.linkedin.com/in/pedrohpsant0s/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
     <a href="mailto:contato.pedrohpsantos@gmail.com"><img src="https://img.shields.io/badge/Email-1C1D20?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-    <a href="https://pedrohpsantos.github.io/Resume_Pedro_Henrique_Pereira_Santos.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-1C1D20?style=flat-square&logo=readdotcv&logoColor=white" alt="Résumé" /></a>
+    <a href="https://pedrohpsantos.github.io/pedrohpsantos/Resume_Pedro_Henrique_Pereira_Santos.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-1C1D20?style=flat-square&logo=readdotcv&logoColor=white" alt="Résumé" /></a>
   </p>
 </div>
 
 I build software to check electricity bills, investigate claims and review documents. In each project, I care about how someone can verify the result. I am seeking a Software Engineering and AI internship, hybrid or remote in Brazil, or remote or on-site abroad.
 
-<sub>🇧🇷 Versão em português no [portfólio](https://pedrohpsantos.github.io/).</sub>
+<sub>🇧🇷 Versão em português no [portfólio](https://pedrohpsantos.github.io/pedrohpsantos/).</sub>
 
 #### 🛰️ Now
 
@@ -26,14 +26,14 @@ I build software to check electricity bills, investigate claims and review docum
 <tr>
 <td width="50%" valign="top">
 
-**[Fatura Aberta](https://pedrohpsantos.github.io/en/projects/fatura-aberta/)** · <sub>Tech Lead and Project Manager</sub><br>
+**[Fatura Aberta](https://pedrohpsantos.github.io/pedrohpsantos/en/projects/fatura-aberta/)** · <sub>Tech Lead and Project Manager</sub><br>
 Auditable checker for residential electricity bills: OCR, RAG over sector regulations and a rules engine with versioned tariff tables.<br>
 <sub>📊 < 45 s average check in a local guided test (about 14 min before) · [code](https://github.com/grupo-8-residencia/Fatura-Aberta)</sub>
 
 </td>
 <td width="50%" valign="top">
 
-**[Conform.IA](https://pedrohpsantos.github.io/en/projects/conform-ia/)** · <sub>Tech Lead and Product Owner</sub><br>
+**[Conform.IA](https://pedrohpsantos.github.io/pedrohpsantos/en/projects/conform-ia/)** · <sub>Tech Lead and Product Owner</sub><br>
 Open-source document-compliance platform for BNDES Public Consultation 01/2025: async queues, Maker-Checker review and an append-only audit trail.<br>
 <sub>📊 450 synthetic dossiers in the internal pilot · p95 41 s · [code](https://github.com/conformia-bndes/conformia-platform)</sub>
 
@@ -42,14 +42,14 @@ Open-source document-compliance platform for BNDES Public Consultation 01/2025: 
 <tr>
 <td width="50%" valign="top">
 
-**[EdTech](https://pedrohpsantos.github.io/en/projects/edtech/)** · <sub>Product Owner and Tech Lead</sub><br>
+**[EdTech](https://pedrohpsantos.github.io/pedrohpsantos/en/projects/edtech/)** · <sub>Product Owner and Tech Lead</sub><br>
 Academic research platform with Spring Boot, React and Terraform on GCP, tested end to end, under load, by mutation and for security.<br>
 <sub>📊 ≈ 38 active users in a one-semester pilot · [code](https://github.com/pedrohpsantos/EdTech)</sub>
 
 </td>
 <td width="50%" valign="top">
 
-**[AILAB-FACIAL](https://pedrohpsantos.github.io/en/projects/ailab-facial/)** · <sub>Co-creator</sub><br>
+**[AILAB-FACIAL](https://pedrohpsantos.github.io/pedrohpsantos/en/projects/ailab-facial/)** · <sub>Co-creator</sub><br>
 Face-recognition attendance kiosk for a university makerspace: pgvector, presentation-attack detection and role-based row-level security.<br>
 <sub>📊 FAR 0.4% · FRR 3.2% at cosine 0.62 (controlled evaluation) · [code](https://github.com/Diogo-Olivv/AILAB-FACIAL)</sub>
 
@@ -58,14 +58,14 @@ Face-recognition attendance kiosk for a university makerspace: pgvector, present
 <tr>
 <td width="50%" valign="top">
 
-**[EvidencIA](https://pedrohpsantos.github.io/en/projects/evidencia/)** · <sub>Product Owner</sub><br>
+**[EvidencIA](https://pedrohpsantos.github.io/pedrohpsantos/en/projects/evidencia/)** · <sub>Product Owner</sub><br>
 Chrome extension (MV3) that splits YouTube captions into claims and retrieves published fact-checks, with a local LLM.<br>
 <sub>📊 93.5% accuracy · macro-F1 0.93 on Fake.br (linguistic classifier experiment) · [code](https://github.com/evidencia-grupo/EvidencIA)</sub>
 
 </td>
 <td width="50%" valign="top">
 
-**[Elevators](https://pedrohpsantos.github.io/en/projects/elevadores/)** · <sub>Developer</sub><br>
+**[Elevators](https://pedrohpsantos.github.io/pedrohpsantos/en/projects/elevadores/)** · <sub>Developer</sub><br>
 Distributed control of three elevator cars on Raspberry Pi and ESP32: TCP/IP, adapted MODBUS with CRC-16/ARC and reconnection.<br>
 <sub>📊 Co-authored with Carlos on an academic test bench · [code](https://github.com/pedrohpsantos/trabalho1-fse)</sub>
 
@@ -73,7 +73,7 @@ Distributed control of three elevator cars on Raspberry Pi and ESP32: TCP/IP, ad
 </tr>
 </table>
 
-<sub>Figures reported by the author; scope and conditions in each [case study](https://pedrohpsantos.github.io/en/work/).</sub>
+<sub>Figures reported by the author; scope and conditions in each [case study](https://pedrohpsantos.github.io/pedrohpsantos/en/work/).</sub>
 
 **More on GitHub:** [auditor-12002](https://github.com/verifyLex-org/auditor-12002) <sub>auditable legislative-drafting review, local LLM (contributor)</sub> · [Sonatlas](https://github.com/sarahgleice/Sonatlas_nasa) <sub>NASA precipitation data as sound</sub> · [Pure Life docs](https://github.com/purelifeministriesbrasil/documentation) <sub>architecture, ADRs, runbooks, LGPD</sub> · [Trello Coach](https://github.com/pedrohpsantos/trello-coach-agent) <sub>Google ADK agent</sub> · [EcoTrip](https://github.com/pedrohpsantos/Ecotrip) <sub>carbon-footprint agent</sub> · [eda1](https://github.com/pedrohpsantos/eda1) <sub>Data Structures 1 in C</sub>
 

@@ -4,7 +4,7 @@ const identity = {
   email: "contato.pedrohpsantos@gmail.com",
   github: "https://github.com/pedrohpsantos",
   linkedin: "https://www.linkedin.com/in/pedrohpsant0s/",
-  website: "https://pedrohpsantos.github.io/",
+  website: "https://pedrohpsantos.github.io/pedrohpsantos/",
 };
 
 const stack = [

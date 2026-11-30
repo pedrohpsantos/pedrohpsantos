@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { profile, ui } from "../content/profile.mjs";
 import { type Locale, type Page, pdfFor, urlFor } from "../lib/site";
+import { withBase } from "../lib/base";
 import { Clock, CopyEmail, Drawer } from "./SiteControls";
 import { MotionEffects } from "./MotionEffects";
 
@@ -36,7 +37,7 @@ export function SiteFrame({ lang, page, slug, title, children }: Props) {
     <footer className="site-footer" id="contato">
       <div className="footer-inner">
         {page !== "contact" && <div className="footer-invitation">
-          <h2><span><Image src="/portrait/avatar.webp" alt="" width={80} height={80}/>{words.together[0]}</span><span className="serif">{words.together[1]}</span></h2>
+          <h2><span><Image src={withBase("/portrait/avatar.webp")} alt="" width={80} height={80}/>{words.together[0]}</span><span className="serif">{words.together[1]}</span></h2>
           <div className="footer-action-line"><a href={`mailto:${person.email}`} data-magnetic className="orb blue">{words.talk}</a></div>
         </div>}
         <div className="footer-contacts">

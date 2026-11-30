@@ -4,7 +4,7 @@ const contacts = [
   { label: "contato.pedrohpsantos@gmail.com", url: "mailto:contato.pedrohpsantos@gmail.com" },
   { label: "linkedin.com/in/pedrohpsant0s", url: "https://www.linkedin.com/in/pedrohpsant0s/" },
   { label: "github.com/pedrohpsantos", url: "https://github.com/pedrohpsantos" },
-  { label: "pedrohpsantos.github.io", url: "https://pedrohpsantos.github.io/" },
+  { label: "pedrohpsantos.github.io/pedrohpsantos", url: "https://pedrohpsantos.github.io/pedrohpsantos/" },
 ];
 const repo = path => ({ label: `github.com/${path}`, url: `https://github.com/${path}` });
 const links = {
