@@ -331,6 +331,10 @@ html:has(dialog[open]) { overflow:hidden; }
   .curtain { display:grid; place-items:center; position:fixed; inset:0; z-index:60; background:var(--night); color:white; pointer-events:none;
     animation:curtain-rise .43s .51s var(--ease) forwards,curtain-end 0s .95s forwards; }
   .curtain[data-home=no] { animation-delay:.1s,.54s; }
+  /* Home opening: each greeting shows for .17 s (five of them, about .85 s), then the curtain rises for .6 s and is gone by 1.6 s. */
+  .curtain[data-home=yes] { animation:curtain-rise .6s .95s var(--ease) forwards,curtain-end 0s 1.6s forwards; }
+  .curtain[data-home=yes] .curtain-curve { animation:curve-change .6s .95s ease-out both; }
+  .curtain[data-home=yes] .curtain-label span { animation-duration:.17s; }
   .curtain-curve { width:100%; position:absolute; top:99.85%; height:8vh; fill:var(--night); transform-origin:top; animation:curve-change .43s .51s ease-out both; }
   .curtain-label { position:relative; width:100%; height:1.55em; text-align:center; font-size:clamp(2.4rem,4vw,4rem); letter-spacing:-.05em; }
   .curtain-label span,.curtain-label b { position:absolute; inset:0; font-weight:450; }

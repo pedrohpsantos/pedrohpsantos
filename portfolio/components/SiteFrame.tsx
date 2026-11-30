@@ -53,7 +53,7 @@ export function SiteFrame({ lang, page, slug, title, children }: Props) {
       </div>
     </footer>
     <div className="curtain" aria-hidden="true" data-home={page === "home" ? "yes" : "no"}>
-      <div className="curtain-label">{page === "home" ? words.greetings.map((g, i) => <span key={g} style={{animationDelay: (i*0.115) + "s"}}>{g}</span>) : <b>{title ?? (page === "case" ? words.work : words[page])}</b>}</div>
+      <div className="curtain-label">{page === "home" ? words.greetings.map((g, i) => <span key={g} style={{animationDelay: (i*0.17) + "s"}}>{g}</span>) : <b>{title ?? (page === "case" ? words.work : words[page])}</b>}</div>
       <svg className="curtain-curve" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 0H1000V4Q500 175 0 4Z"/></svg>
     </div>
     <MotionEffects/>
