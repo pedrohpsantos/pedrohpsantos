@@ -1,0 +1,454 @@
+{
+ "date": "2026-11-29",
+ "environment": "npm run build + npm run preview em 127.0.0.1:4173 (noindex). Windows 11, Chromium 156.0.8078.4 do Playwright 1.64.1. Carga de CPU de outros programas em ~46% durante as medições.",
+ "lighthouse": {
+  "version": "13.6.0",
+  "simulated_default": {
+   "_-desktop": {
+    "runs": [
+     {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 63,
+      "lcp": 261,
+      "cls": 0,
+      "tbt": 15,
+      "kib": 284.1
+     },
+     {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 63,
+      "lcp": 246,
+      "cls": 0,
+      "tbt": 32,
+      "kib": 284.1
+     },
+     {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 63,
+      "lcp": 246,
+      "cls": 0,
+      "tbt": 12,
+      "kib": 284.1
+     }
+    ],
+    "median": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 96,
+     "seo": 63,
+     "lcp": 246,
+     "cls": 0,
+     "tbt": 15,
+     "kib": 284.1
+    }
+   },
+   "_-mobile": {
+    "runs": [
+     {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63,
+      "lcp": 2729,
+      "cls": 0,
+      "tbt": 140,
+      "kib": 293.1
+     },
+     {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63,
+      "lcp": 2581,
+      "cls": 0,
+      "tbt": 244,
+      "kib": 293.1
+     },
+     {
+      "performance": 94,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63,
+      "lcp": 2616,
+      "cls": 0,
+      "tbt": 191,
+      "kib": 293.1
+     }
+    ],
+    "median": {
+     "performance": 94,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 63,
+     "lcp": 2616,
+     "cls": 0,
+     "tbt": 191,
+     "kib": 293.1
+    }
+   },
+   "_projetos_fatura-aberta_-desktop": {
+    "runs": [
+     {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63,
+      "lcp": 225,
+      "cls": 0,
+      "tbt": 55,
+      "kib": 270.9
+     },
+     {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63,
+      "lcp": 221,
+      "cls": 0,
+      "tbt": 28,
+      "kib": 270.9
+     },
+     {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63,
+      "lcp": 255,
+      "cls": 0,
+      "tbt": 49,
+      "kib": 270.9
+     }
+    ],
+    "median": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 63,
+     "lcp": 225,
+     "cls": 0,
+     "tbt": 49,
+     "kib": 270.9
+    }
+   },
+   "_projetos_fatura-aberta_-mobile": {
+    "runs": [
+     {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63,
+      "lcp": 2454,
+      "cls": 0,
+      "tbt": 276,
+      "kib": 270.9
+     },
+     {
+      "performance": 90,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63,
+      "lcp": 2464,
+      "cls": 0,
+      "tbt": 320,
+      "kib": 270.9
+     },
+     {
+      "performance": 85,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63,
+      "lcp": 2610,
+      "cls": 0,
+      "tbt": 471,
+      "kib": 270.9
+     }
+    ],
+    "median": {
+     "performance": 90,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 63,
+     "lcp": 2464,
+     "cls": 0,
+     "tbt": 320,
+     "kib": 270.9
+    }
+   }
+  },
+  "applied_devtools_mobile": {
+   "_": [
+    {
+     "performance": 76,
+     "lcp": 1764,
+     "tbt": 1058,
+     "cls": 0.0061
+    },
+    {
+     "performance": 76,
+     "lcp": 1782,
+     "tbt": 1101,
+     "cls": 0.0061
+    },
+    {
+     "performance": 74,
+     "lcp": 1752,
+     "tbt": 1379,
+     "cls": 0.0061
+    }
+   ],
+   "_projetos_fatura-aberta_": [
+    {
+     "performance": 70,
+     "lcp": 2408,
+     "tbt": 1475,
+     "cls": 0
+    },
+    {
+     "performance": 72,
+     "lcp": 1929,
+     "tbt": 1579,
+     "cls": 0
+    },
+    {
+     "performance": 70,
+     "lcp": 2050,
+     "tbt": 2054,
+     "cls": 0
+    }
+   ],
+   "case-repeat": [
+    {
+     "performance": 70,
+     "lcp": 2564,
+     "tbt": 1309,
+     "cls": 0
+    },
+    {
+     "performance": 71,
+     "lcp": 2317,
+     "tbt": 1484,
+     "cls": 0
+    },
+    {
+     "performance": 71,
+     "lcp": 2327,
+     "tbt": 1412,
+     "cls": 0
+    }
+   ]
+  },
+  "seo_indexable_build": {
+   "note": "build com PORTFOLIO_URL=http://127.0.0.1:4173, apenas para auditoria",
+   "scores": {
+    "_.json": 100,
+    "_en_.json": 100,
+    "_projetos_conform-ia_.json": 100
+   }
+  }
+ },
+ "axe": {
+  "version": "4.14.1",
+  "tags": [
+   "wcag2a",
+   "wcag2aa",
+   "wcag21a",
+   "wcag21aa",
+   "wcag22aa",
+   "best-practice"
+  ],
+  "routes": 22,
+  "viewports": [
+   "1440x900",
+   "390x844"
+  ],
+  "violations": 0,
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ "engines": {
+  "firefox": {
+   "version": "157.0",
+   "overflow": [],
+   "errors": [],
+   "status": [],
+   "404": 404,
+   "menu": {
+    "opened": true,
+    "closed": true,
+    "focus": "burger"
+   },
+   "filter_visible": 1,
+   "diagram_on": 1,
+   "work_filter_rows": 2,
+   "home_scroll_reveal": 0
+  },
+  "webkit": {
+   "version": "27.2",
+   "overflow": [],
+   "errors": [],
+   "status": [],
+   "404": 404,
+   "menu": {
+    "opened": true,
+    "closed": true,
+    "focus": "burger"
+   },
+   "filter_visible": 1,
+   "diagram_on": 1,
+   "work_filter_rows": 2,
+   "home_scroll_reveal": 0
+  }
+ },
+ "chromium_matrix": {
+  "viewports": 14,
+  "routes": 22,
+  "overflow": [],
+  "console_errors": [],
+  "status": []
+ },
+ "chromium_checks": {
+  "404": [
+   404,
+   404,
+   404
+  ],
+  "diagram": {
+   "pressed": "true",
+   "node_on": 1,
+   "nodes_off": 3,
+   "svg_title": "Diagrama da arquitetura: Receber → Extrair → Conferir → Registrar"
+  },
+  "case_actions": [
+   [
+    "Ver reprodução local",
+    "https://github.com/conformia-bndes/conformia-platform"
+   ],
+   [
+    "Ver contribuição",
+    "https://github.com/conformia-bndes/conformia-platform/pull/197"
+   ]
+  ],
+  "fatura_actions": [
+   [
+    "Solicitar demonstração",
+    "mailto:contato.pedrohpsantos@gmail.com?subject=Demonstra%C3%A7%C3%A3o%3A%20Fatura%20Aberta"
+   ],
+   [
+    "Ver código",
+    "https://github.com/grupo-8-residencia/Fatura-Aberta"
+   ]
+  ],
+  "progress_transform": "scaleX(0.619849)",
+  "experiment_filter": [
+   "EcoTrip"
+  ],
+  "experiment_all": 2,
+  "menu_escape_focus": "burger|false",
+  "keyboard": {
+   "stops": 117,
+   "without_outline": []
+  },
+  "no_js_home": {
+   "h1": "Pedro Henrique Pereira Santos",
+   "featured_visible": [
+    "1",
+    "1"
+   ],
+   "curtain": "none",
+   "filter_works": 1
+  },
+  "no_js_case_steps": 3,
+  "reduced_motion": {
+   "curtain": "none",
+   "marquee": "none",
+   "lenis": false,
+   "hiddenReveal": 0,
+   "progress": "none"
+  },
+  "lab": {
+   "home-desktop": {
+    "runs": [
+     {
+      "lcp": 112,
+      "cls": 0,
+      "kib": 0.0
+     },
+     {
+      "lcp": 128,
+      "cls": 0,
+      "kib": 0.0
+     },
+     {
+      "lcp": 160,
+      "cls": 0,
+      "kib": 0.0
+     }
+    ],
+    "median_lcp_ms": 128,
+    "median_cls": 0
+   },
+   "home-mobile": {
+    "runs": [
+     {
+      "lcp": 972,
+      "cls": 0,
+      "kib": 0.0
+     },
+     {
+      "lcp": 1004,
+      "cls": 0,
+      "kib": 0.0
+     },
+     {
+      "lcp": 976,
+      "cls": 0,
+      "kib": 0.0
+     }
+    ],
+    "median_lcp_ms": 976,
+    "median_cls": 0
+   },
+   "case-mobile": {
+    "runs": [
+     {
+      "lcp": 684,
+      "cls": 0,
+      "kib": 0.0
+     },
+     {
+      "lcp": 652,
+      "cls": 0,
+      "kib": 0.0
+     },
+     {
+      "lcp": 608,
+      "cls": 0.0129,
+      "kib": 0.0
+     }
+    ],
+    "median_lcp_ms": 652,
+    "median_cls": 0
+   }
+  },
+  "contrast": {
+   "muted/white": 6.99,
+   "label/white": 7.03,
+   "inner-muted/white": 7.04,
+   "white/blue": 5.3,
+   "accent/white": 6.89,
+   "blue/white": 5.3,
+   "white/ink": 16.85,
+   "drawer-small/ink": 9.2,
+   "white/hero-gray": 2.74,
+   "arch-index/f1": 6.24,
+   "white/pause-bg": 6.53
+  }
+ }
+}

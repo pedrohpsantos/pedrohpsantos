@@ -408,6 +408,17 @@ const english = {
   },
 };
 
+// How each case can be seen today. It selects the call to action and never implies a public demo that does not exist.
+// request: demo on request · local: reproducible locally · live: public site · closed: closed pilot · code: repository only.
+const demos = {
+  'fatura-aberta': { kind: 'request' },
+  'conform-ia': { kind: 'local' },
+  edtech: { kind: 'live', url: 'https://edtechacademic.com.br/' },
+  'ailab-facial': { kind: 'closed' },
+  evidencia: { kind: 'request' },
+  elevadores: { kind: 'code' },
+};
+
 // Identity, source URLs and artwork are shared by both versions of a project.
 export const cases = portuguese.map(({ slug, ...pt }) => {
   const { sourceLabels, ...translation } = english[slug];
@@ -420,6 +431,6 @@ export const cases = portuguese.map(({ slug, ...pt }) => {
     cover: pt.cover,
     filters: pt.filters,
   };
-  return { slug, pt, en };
+  return { slug, demo: demos[slug], pt, en };
 });
 

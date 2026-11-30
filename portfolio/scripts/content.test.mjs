@@ -98,3 +98,20 @@ test("O texto e os links dos PDFs PT/EN conferem com a fonte canônica", () => {
     cwd: fileURLToPath(new URL("../", import.meta.url)), stdio: "pipe", encoding: "utf8",
   });
 });
+
+test("Chamadas de demonstração e pilares refletem a disponibilidade real e os cases existentes", () => {
+  const slugs = new Set(cases.map(project => project.slug));
+  for (const { slug, demo, pt } of cases) {
+    assert.ok(["request", "local", "live", "closed", "code"].includes(demo?.kind), slug);
+    if (demo.kind === "live") assert.equal(new URL(demo.url).protocol, "https:", slug);
+    else assert.equal(demo.url, undefined, slug);
+    if (demo.kind === "closed") assert.match(pt.status, /fechad/i, slug);
+  }
+  for (const lang of ["pt", "en"]) {
+    assert.equal(profile[lang].pillars.length, 4, lang);
+    for (const pillar of profile[lang].pillars) {
+      strings(pillar, ["title", "body"]);
+      assert.ok(pillar.cases.length > 0 && pillar.cases.every(slug => slugs.has(slug)), pillar.title);
+    }
+  }
+});

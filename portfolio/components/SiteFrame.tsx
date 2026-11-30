@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { profile, ui } from "../content/profile.mjs";
-import { type Locale, type Page, urlFor, version } from "../lib/site";
+import { type Locale, type Page, pdfFor, urlFor, version } from "../lib/site";
 import { Clock, CopyEmail, Drawer } from "./SiteControls";
 import { MotionEffects } from "./MotionEffects";
 
@@ -20,15 +20,16 @@ export function SiteFrame({ lang, page, slug, title, children }: Props) {
   return <div className={`site-frame page-${page}`}>
     <a className="skip" href="#conteudo">{words.skip}</a>
     <header className="site-header">
-      <a href={urlFor(lang, "home")} className="credit" aria-label={words.siteName}><span aria-hidden="true" className="copyright">©</span>
+      <a href={urlFor(lang, "home")} className="credit" aria-label={`${words.credit} — ${words.home}`}><span aria-hidden="true" className="copyright">©</span>
         <span className="credit-roll" aria-hidden="true"><span>{words.credit}</span><span>{person.shortName}</span></span></a>
       <div className="head-nav">
-        <nav aria-label={words.nav} className="head-links">{primary.map(link => <a key={link.url} href={link.url} aria-current={link.current ? "page" : undefined}>{link.label}</a>)}</nav>
+        <nav aria-label={words.nav} className="head-links">{primary.map(link => <a key={link.url} href={link.url} aria-current={link.current ? "page" : undefined}>{link.label}</a>)}
+          <a href={pdfFor(lang)} download>{words.resume}</a></nav>
         {switcher}
       </div>
     </header>
     <Drawer labels={{ open: words.menu, close: words.close, navigation: words.nav, social: words.social }}
-      links={[{ label: words.home, url: urlFor(lang,"home"), current: page === "home" }, ...primary]}
+      links={[{ label: words.home, url: urlFor(lang,"home"), current: page === "home" }, ...primary, { label: words.resume, url: pdfFor(lang), current: false }]}
       alternate={{ code: alternate, url: urlFor(alternate,page,slug) }}
       socials={{ github: person.github, linkedin: person.linkedin, email: person.email }}/>
     {children}

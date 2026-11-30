@@ -5,6 +5,8 @@ import { cases } from "../content/cases.mjs";
 import { profile, ui } from "../content/profile.mjs";
 import { type Locale, pageMeta, pdfFor, urlFor } from "../lib/site";
 import { SiteFrame } from "./SiteFrame";
+import { ArchitectureDiagram, ReadingProgress } from "./CaseExtras";
+import { Experiments } from "./Experiments";
 import "../app/inner.css";
 
 type IntroEntry = { title: string; org: string; period: string; body: string };
@@ -69,10 +71,7 @@ export function WorkPage({ lang }: LanguageProps) {
     </div>
     <section className="inner-lab inner-group">
       <div><h2>{words.experiments}</h2><p>{person.experimentsIntro}</p></div>
-      <ul>{person.experiments.map(item => <li key={item.title}>
-        <a href={item.url} rel="noopener noreferrer"><span className="inner-caption">{item.category}</span><strong>{item.title}<ArrowUpRight aria-hidden="true" size={23}/></strong></a>
-        <p>{item.summary}</p>
-      </li>)}</ul>
+      <Experiments items={person.experiments} labels={{ all: words.all, filter: words.filterExperiments }}/>
     </section>
   </main></SiteFrame>;
 }
@@ -151,9 +150,26 @@ export async function ProjectPage({ lang, params }: LanguageProps & ProjectRoute
   const metrics: ProjectMetric[] = project.metrics;
   const next = cases[(position + 1) % cases.length];
   const words = ui[lang];
+  const demo = cases[position].demo;
+  const email = profile[lang].email;
+  const contribution = (project.sources as { label: string; url: string }[]).find(source => source.url.includes("/pull/"));
+  const subject = encodeURIComponent(`${words.demoSubject}: ${project.title}`);
+  const primary = {
+    request: { label: words.requestDemo, href: `mailto:${email}?subject=${subject}` },
+    local: { label: words.localRun, href: project.repo },
+    live: { label: words.openLive, href: demo.url ?? project.repo },
+    closed: { label: words.seeArchitecture, href: "#arquitetura" },
+    code: { label: words.seeArchitecture, href: "#arquitetura" },
+  }[demo.kind as "request" | "local" | "live" | "closed" | "code"];
+  const actions = [
+    { ...primary, main: true },
+    ...(demo.kind === "local" ? [] : [{ label: words.seeCode, href: project.repo, main: false }]),
+    ...(contribution ? [{ label: words.seeContribution, href: contribution.url, main: false }] : []),
+  ];
 
   return <SiteFrame lang={lang} page="case" slug={slug} title={project.title}>
     <main id="conteudo" className="inner-page inner-case">
+      <ReadingProgress label={words.progress}/>
       <article>
         <header className="inner-case-opening container">
           <a className="inner-back" href={urlFor(lang,"work")}><ArrowLeft size={17} aria-hidden="true"/>{words.work}</a>
@@ -170,13 +186,15 @@ export async function ProjectPage({ lang, params }: LanguageProps & ProjectRoute
           <section className="inner-group inner-case-intro">
             <h2>{words.context}</h2>
             <div><p className="inner-deck">{project.summary}</p><h3>{words.contribution}</h3><p>{project.role}</p>
-              <h3>{words.availability}</h3><p>{project.status}</p></div>
+              <h3>{words.availability}</h3><p>{project.status}</p>
+              <div className="inner-case-actions">{actions.map(action => {
+                const external = action.href.startsWith("http");
+                return <a key={action.label} href={action.href} className={action.main ? "pill blue" : "pill outline"}
+                  rel={external ? "noopener noreferrer" : undefined}>{action.label}<ArrowUpRight size={17} aria-hidden="true"/></a>;
+              })}</div></div>
           </section>
-          <section className="inner-architecture">
-            <h2>{words.architecture}</h2><ol>{flow.map((step, index) => <li key={step.title}>
-              <span className="inner-caption" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h3>{step.title}</h3><p>{step.body}</p>
-            </li>)}</ol>
-          </section>
+          <ArchitectureDiagram project={project.title} steps={flow}
+            labels={{ heading: words.architecture, diagram: words.diagram, hint: words.diagramHint, simplified: words.simplified }}/>
           <div className="inner-discussion">{sections.map(section => <section className="inner-group" key={section.title}>
             <h2>{section.title}</h2><p>{section.body}</p>
           </section>)}</div>

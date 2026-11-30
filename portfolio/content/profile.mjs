@@ -56,6 +56,12 @@ export const profile = {
       { title: "EcoTrip", category: "Sustentabilidade", summary: "Agente que estima a pegada de carbono de viagens por modal e compara alternativas.", url: "https://github.com/pedrohpsantos/Ecotrip" },
     ],
     experimentsIntro: "Exploro agentes com Google ADK e pipelines multiagente com engenharia de prompt.",
+    pillars: [
+      { title: "IA aplicada com validação e rastreabilidade", body: "Respostas de modelos conferidas contra regras, fontes e evidências publicadas.", cases: ["fatura-aberta", "evidencia"] },
+      { title: "Backend, processamento assíncrono e arquitetura", body: "Filas, contratos entre componentes e trilhas de auditoria para decisões revisáveis.", cases: ["conform-ia", "fatura-aberta"] },
+      { title: "Qualidade, testes e infraestrutura reproduzível", body: "Testes em várias camadas, CI com varredura de segurança e infraestrutura descrita em código.", cases: ["edtech", "ailab-facial"] },
+      { title: "Sistemas conectados, protocolos e falhas", body: "Comunicação entre dispositivos, identidade de equipamentos, reconexão e tratamento de falhas.", cases: ["elevadores", "ailab-facial"] },
+    ],
   },
   en: {
     ...identity,
@@ -100,6 +106,12 @@ export const profile = {
       { title: "EcoTrip", category: "Sustainability", summary: "An agent that estimates the carbon footprint of a trip by transport mode and compares alternatives.", url: "https://github.com/pedrohpsantos/Ecotrip" },
     ],
     experimentsIntro: "I explore agents built with Google ADK and multi-agent pipelines using prompt engineering.",
+    pillars: [
+      { title: "Applied AI with validation and traceability", body: "Model outputs checked against rules, sources and published evidence.", cases: ["fatura-aberta", "evidencia"] },
+      { title: "Backend, asynchronous processing and architecture", body: "Queues, contracts between components and audit trails for reviewable decisions.", cases: ["conform-ia", "fatura-aberta"] },
+      { title: "Quality, testing and reproducible infrastructure", body: "Tests across layers, CI with security scanning and infrastructure described as code.", cases: ["edtech", "ailab-facial"] },
+      { title: "Connected systems, protocols and failures", body: "Device communication, equipment identity, reconnection and failure handling.", cases: ["elevadores", "ailab-facial"] },
+    ],
   },
 };
 

@@ -197,10 +197,33 @@
   .inner-links { align-items: start; flex-direction: column; }
   .inner-next img { width: 5.4rem; }
 }
+.inner-case-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+.inner-case-actions .pill { min-height: 3.1rem; font-size: .98rem; }
+.inner-architecture .inner-caption { margin-top: .8rem; }
+.arch-diagram { display: none; width: 100%; height: auto; margin-top: clamp(1.6rem,3vw,3rem); color: #7a7d83; overflow: visible; }
+.arch-edge { stroke: currentColor; stroke-width: 2; }
+.arch-node rect { fill: #f1f1f2; stroke: #9b9ca1; stroke-width: 1.5; }
+.arch-node text { fill: var(--inner-ink); font-family: inherit; }
+.arch-index { font-size: 15px; fill: var(--inner-muted) !important; }
+.arch-title { font-size: 24px; letter-spacing: -.02em; }
+.arch-node[data-state=on] rect { fill: #455ce9; stroke: #455ce9; }
+.arch-node[data-state=on] text { fill: #fff !important; }
+.arch-node[data-state=off] { opacity: .4; }
+.arch-hint { display: none; margin-top: 1rem; color: var(--inner-muted); font-size: .95rem; }
+.inner-architecture li h3 button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; text-align: left; font: inherit; letter-spacing: inherit; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.inner-architecture li h3 button[aria-pressed=true] { color: var(--inner-accent); }
+.inner-architecture li[data-state=on] { border-top-color: var(--inner-accent); }
+.reading-progress { position: fixed; z-index: 30; inset: 0 0 auto 0; height: 3px; pointer-events: none; }
+.reading-progress div { height: 100%; background: #455ce9; transform: scaleX(0); transform-origin: left; }
+@media (min-width: 640px) and (scripting: enabled) { .arch-diagram, .arch-hint { display: block; } }
+@media (scripting: none), (prefers-reduced-motion: reduce) { .reading-progress { display: none; } }
+@media (scripting: none) { .inner-architecture li h3 button { text-decoration: none; pointer-events: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .inner-filters input:active + span { transform: scale(.97); }
   .inner-filters label > span, .inner-lab a svg, .inner-line-link svg, .inner-references a svg { transition: transform .19s ease; }
   .inner-lab a:hover svg, .inner-line-link:hover svg, .inner-references a:hover svg { transform: translate(2px,-2px); }
+  .arch-node { transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+  .arch-node[data-state=on] { transform: scale(1.04); }
   .inner-case-cover img { animation: inner-case-in .32s cubic-bezier(.2,.72,.2,1) both; }
   @keyframes inner-case-in { from { opacity: .8; transform: scale(1.012); } }
 }

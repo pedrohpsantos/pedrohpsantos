@@ -9,7 +9,7 @@ export function MotionEffects() {
     let cancelled = false;
     let dispose: (() => void) | undefined;
     let generation = 0;
-    let firstFrame = 0;
+    let idle = 0;
     const checkHeader = () => root.toggleAttribute("data-scrolled", window.scrollY > 105);
     checkHeader();
     window.addEventListener("scroll", checkHeader, { passive: true });
@@ -32,27 +32,57 @@ export function MotionEffects() {
       const rolling = marquee?.getAnimations()[0];
       let direction = 1;
       let settle: ReturnType<typeof setTimeout> | undefined;
-      const ctx = gsap.context(() => {
-        if (rolling) {
-          ScrollTrigger.create({ start: 0, end: "max", onUpdate: self => {
+      const magnets: (() => void)[] = [];
+      const ctx = gsap.context(() => {});
+      dispose = () => {
+        clearTimeout(settle);
+        rolling?.updatePlaybackRate(1);
+        magnets.forEach(remove=>remove());
+        ctx.revert();
+        gsap.ticker.remove(update);
+        lenis.destroy();
+      };
+      // Each step runs in its own task so setup never becomes one long main-thread block.
+      const steps: (() => void)[] = [
+        () => {
+          if (rolling) ScrollTrigger.create({ start: 0, end: "max", onUpdate: self => {
             direction = self.direction;
             rolling.updatePlaybackRate(direction * (1 + Math.min(2.7, Math.abs(self.getVelocity()) / 1100)));
             clearTimeout(settle);
             settle = setTimeout(() => rolling.updatePlaybackRate(direction), 130);
           } });
-        }
-        const words = gsap.utils.toArray<HTMLElement>(".word-reveal span");
-        if (words.length) gsap.fromTo(words, { opacity: .36 }, { opacity: 1, stagger: .08,
-          ease: "none", scrollTrigger: { trigger: ".intro-section", start: "top 90%", end: "center 52%", scrub: .3 } });
-        document.querySelectorAll<HTMLElement>(".gallery-row").forEach((row, i) => {
+        },
+        () => {
+          const words = gsap.utils.toArray<HTMLElement>(".word-reveal span");
+          if (words.length) gsap.fromTo(words, { opacity: .5 }, { opacity: 1, stagger: .08,
+            ease: "none", scrollTrigger: { trigger: ".intro-section", start: "top 90%", end: "center 52%", scrub: .3 } });
+        },
+        () => document.querySelectorAll<HTMLElement>(".gallery-row").forEach((row, i) => {
           gsap.fromTo(row, { xPercent: i ? -10 : -2 }, { xPercent: i ? -2 : -10,
             ease: "none", scrollTrigger: { trigger: ".gallery", start: "top bottom", end: "bottom top", scrub: .45 } });
-        });
-        const curve = document.querySelector(".footer-curve>div");
-        if (curve) gsap.to(curve, { scaleY: .04, ease: "none", scrollTrigger:{
-          trigger: ".footer-curve", start:"top 82%",end:"bottom 24%",scrub:true } });
-      });
-      const magnets: (() => void)[] = [];
+        }),
+        () => {
+          // Section entrances: once per visit, 8-20 px and opacity only, group done within ~600 ms.
+          // Only elements still below the fold are hidden, so nothing visible on arrival waits for an animation.
+          const reveal = document.hidden ? [] : gsap.utils.toArray<HTMLElement>("[data-reveal]")
+            .filter(node => node.getBoundingClientRect().top > window.innerHeight);
+          if (reveal.length) {
+            gsap.set(reveal, { opacity: 0, y: 16 });
+            ScrollTrigger.batch(reveal, { once: true, start: "top 92%", onEnter: batch =>
+              gsap.to(batch, { opacity: 1, y: 0, duration: .4, ease: "power2.out", stagger: .05, overwrite: true }) });
+          }
+        },
+        () => {
+          const curve = document.querySelector(".footer-curve>div");
+          if (curve) gsap.to(curve, { scaleY: .04, ease: "none", scrollTrigger:{
+            trigger: ".footer-curve", start:"top 82%",end:"bottom 24%",scrub:true } });
+        },
+      ];
+      for (const step of steps) {
+        await new Promise<void>(resolve => setTimeout(resolve, 0));
+        if (cancelled || ticket !== generation) return;
+        ctx.add(step);
+      }
       if (fine.matches) document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach(node => {
         const x = gsap.quickTo(node, "x", {duration:.32,ease:"power3.out"});
         const y = gsap.quickTo(node, "y", {duration:.32,ease:"power3.out"});
@@ -69,22 +99,17 @@ export function MotionEffects() {
           x.tween.kill();y.tween.kill();gsap.set(node,{clearProps:"transform"});
         });
       });
-      dispose = () => {
-        clearTimeout(settle);
-        rolling?.updatePlaybackRate(1);
-        magnets.forEach(remove=>remove());
-        ctx.revert();
-        gsap.ticker.remove(update);
-        lenis.destroy();
-      };
     }
     const restart = () => { void configure().catch(error => console.warn("Portfolio motion", error instanceof Error ? error.name : "unavailable")); };
-    firstFrame = requestAnimationFrame(() => { firstFrame = requestAnimationFrame(restart); });
+    // Motion libraries load after the page has loaded and the main thread is idle, off the LCP path.
+    const schedule = () => { idle = window.requestIdleCallback ? window.requestIdleCallback(restart, { timeout: 2000 }) : window.setTimeout(restart, 300); };
+    if (document.readyState === "complete") schedule(); else window.addEventListener("load", schedule, { once: true });
     reduced.addEventListener("change",restart);
     window.addEventListener("portfolio-motion-change",restart);
     return () => {
       cancelled=true;
-      cancelAnimationFrame(firstFrame);
+      window.removeEventListener("load", schedule);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle); else window.clearTimeout(idle);
       dispose?.();
       reduced.removeEventListener("change",restart);
       window.removeEventListener("portfolio-motion-change",restart);

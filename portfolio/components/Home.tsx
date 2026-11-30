@@ -1,20 +1,32 @@
 import Image from "next/image";
+import { preload } from "react-dom";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { profile, ui } from "../content/profile.mjs";
 import { cases } from "../content/cases.mjs";
 import { type Locale, urlFor } from "../lib/site";
 import { SiteFrame } from "./SiteFrame";
 import { WorkPreview, PauseMotion } from "./WorkPreview";
+import { Experiments } from "./Experiments";
+
+type Pillar = { title: string; body: string; cases: string[] };
+type Metric = { value: string; label: string };
 
 function Globe() {
-  return <span className="globe-disc" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.65">
-    <circle cx="32" cy="32" r="24"/><g className="globe-grid"><ellipse cx="32" cy="32" rx="12" ry="24"/>
-    <path d="M8 32h48M12 19q20 9 40 0M12 45q20-9 40 0M32 8v48"/></g></svg></span>;
+  // The grid rotates as its own <svg> box so the browser can composite the animation instead of repainting SVG content.
+  return <span className="globe-disc" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.65"><circle cx="32" cy="32" r="24"/></svg>
+    <svg className="globe-grid" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.65"><ellipse cx="32" cy="32" rx="12" ry="24"/>
+      <path d="M8 32h48M12 19q20 9 40 0M12 45q20-9 40 0M32 8v48"/></svg></span>;
 }
 export function Home({lang}:{lang:Locale}) {
+  // The portrait is the LCP element: start it from <head>, ahead of the framework scripts.
+  preload("/portrait/pedro-400.avif", { as: "image", type: "image/avif", fetchPriority: "high" });
   const person = profile[lang];
   const words = ui[lang];
   const projects = cases.map(entry => ({slug:entry.slug, ...entry[lang]}));
+  const titleOf = (slug: string) => projects.find(project => project.slug === slug)?.title ?? slug;
+  const [main, others] = [projects.slice(0, 2), projects.slice(2)];
+  const path = [person.experience[0], person.experience[1], person.experience[2], person.education[0]];
   return <SiteFrame lang={lang} page="home">
     <main id="conteudo">
       <section className="hero" aria-labelledby="hero-name">
@@ -34,18 +46,60 @@ export function Home({lang}:{lang:Locale}) {
         <PauseMotion pause={words.pause} play={words.play}/>
       </section>
       <section className="intro-section container" aria-label={words.aboutMe}>
-        <h2 className="word-reveal">{person.intro.split(" ").map((word,i) => <span key={i}>{word} </span>)}</h2>
+        <div>
+          <h2 className="word-reveal">{person.intro.split(" ").map((word,i) => <span key={i}>{word} </span>)}</h2>
+          <div className="intro-actions">
+            <a className="pill blue" href="#destaques">{words.explore}<ArrowDownRight size={18} aria-hidden="true"/></a>
+            <a className="pill outline" href="#contato">{words.reach}</a>
+          </div>
+        </div>
         <div><p>{person.about}</p><a className="orb ink" data-magnetic href={urlFor(lang,"about")}>{words.aboutMe}</a></div>
       </section>
+      <section className="featured container" id="destaques" aria-labelledby="featured-heading">
+        <h2 id="featured-heading" className="section-label">{words.featured}</h2>
+        <div className="featured-grid">
+          {main.map(project => {
+            const metric: Metric | undefined = project.metrics[0];
+            const url = urlFor(lang, "case", project.slug);
+            return <article className="feature-card" key={project.slug} data-reveal>
+              <a className="feature-cover" href={url} tabIndex={-1} aria-hidden="true">
+                <Image src={project.cover} alt="" width={800} height={500} unoptimized loading="lazy"/>
+              </a>
+              <p className="feature-context">{project.context} · {project.year}</p>
+              <h3><a href={url}>{project.title}</a></h3>
+              <p className="feature-summary">{project.summary}</p>
+              <p className="feature-role"><strong>{words.role}:</strong> {project.position}</p>
+              {metric && <div className="feature-result">
+                <b>{metric.value}</b><span>{metric.label}</span><small>{words.authorData} {project.evidence.scope}</small>
+              </div>}
+              <a className="feature-link" href={url}>{words.openCase}<ArrowUpRight size={18} aria-hidden="true"/></a>
+            </article>;
+          })}
+        </div>
+      </section>
       <section className="selected container" aria-labelledby="selected-heading">
-        <h2 id="selected-heading" className="section-label">{words.selected}</h2>
-        <WorkPreview items={projects.slice(0,4).map(p=>({title:p.title,year:p.year,role:p.position,context:p.context,cover:p.cover,url:urlFor(lang,"case",p.slug)}))} view={words.view}/>
+        <h2 id="selected-heading" className="section-label">{words.others}</h2>
+        <WorkPreview items={others.map(p=>({title:p.title,year:p.year,role:p.position,context:p.context,cover:p.cover,url:urlFor(lang,"case",p.slug)}))} view={words.view}/>
         <div className="more-work"><a href={urlFor(lang,"work")} className="pill outline" data-magnetic>{words.more}<sup>{projects.length}</sup></a></div>
+      </section>
+      <section className="pillars container" aria-labelledby="pillars-heading">
+        <h2 id="pillars-heading" className="section-label">{words.pillars}</h2>
+        <ol>{(person.pillars as Pillar[]).map((pillar, index) => <li key={pillar.title} data-reveal>
+          <span className="pillar-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{pillar.title}</h3><p>{pillar.body}</p>
+          <ul aria-label={words.work}>{pillar.cases.map(slug => <li key={slug}><a href={urlFor(lang,"case",slug)}>{titleOf(slug)}</a></li>)}</ul>
+        </li>)}</ol>
+      </section>
+      <section className="path container" aria-labelledby="path-heading">
+        <h2 id="path-heading" className="section-label">{words.path}</h2>
+        <ol>{path.map(entry => <li key={entry.title} data-reveal>
+          <span>{entry.period}</span><h3>{entry.title}</h3><p>{entry.org}</p>
+        </li>)}</ol>
+        <div className="more-work"><a href={urlFor(lang,"about")} className="pill outline" data-magnetic>{words.fullPath}</a></div>
       </section>
       <section className="experiments container" aria-labelledby="experiments-heading">
         <h2 className="section-label" id="experiments-heading">{words.experiments}</h2>
-        <div>{person.experiments.map(item => <a href={item.url} rel="noopener noreferrer" key={item.url}>
-          <h3>{item.title}<ArrowUpRight size={20} aria-hidden="true"/></h3><p>{item.summary}</p></a>)}</div>
+        <Experiments items={person.experiments} labels={{all: words.all, filter: words.filterExperiments}}/>
       </section>
       <div className="gallery" aria-hidden="true">
         {[projects.slice(0,3),projects.slice(3)].map((row,i) => <div key={i} className={`gallery-row row-${i}`}>
