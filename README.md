@@ -145,7 +145,7 @@ Busco estágio em Engenharia de Software e IA, no Brasil em formato híbrido ou 
 
 - 🪟 Windows 11 on the outside, the Resistance lives in <code>WSL-Alpine</code>.
 - ☕ Fuel: coffee and rock.
-- 🏴‍☠️ CTF player in training. *"Do or do not, there is no try"*: atomic commits, precise logic.
+- 🏴‍☠️ CTF player in training. "Do or do not, there is no try": atomic commits, precise logic.
 
 <div align="center">
   <h3><i>"May the Source be with you."</i></h3>

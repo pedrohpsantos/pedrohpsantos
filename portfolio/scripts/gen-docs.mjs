@@ -28,11 +28,6 @@ const icons = [
   ["Infra & Tools", "docker,githubactions,terraform,gcp,cloudflare,linux,git,raspberrypi"],
 ];
 const aiBadges = [["LLMs", "openai"], ["RAG", "databricks"], ["Agents · Google ADK", "google"], ["Ollama", "ollama"], ["OCR · Tesseract", "googledocs"], ["Embeddings", "huggingface"]];
-const offRecord = [
-  "🪟 Windows 11 on the outside, the Resistance lives in <code>WSL-Alpine</code>.",
-  "☕ Fuel: coffee and rock.",
-  "🏴‍☠️ CTF player in training. *\"Do or do not, there is no try\"*: atomic commits, precise logic.",
-];
 
 const q = value => encodeURIComponent(value);
 const cell = value => value.replaceAll("|", "\\|").replaceAll("\n", " ");
@@ -155,9 +150,9 @@ function portuguese() {
 
 function footer() {
   return [
-    `### ${icon("dices")} Off the record`, "", ...offRecord.map(item => `- ${item}`), "",
+    `### ${icon("dices")} Off the record`, "", ...profile.en.offRecord.map(item => `- ${item.emoji} ${item.text}`), "",
     `<div align="center">`,
-    `  <h3><i>"May the Source be with you."</i></h3>`,
+    `  <h3><i>"${profile.en.quote}"</i></h3>`,
     `  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:455ce9,45:1c1d20,100:0d1117&height=110&section=footer" alt="" width="100%" />`,
     `  <sub><a href="portfolio/README.md">${profile.en.docLabels.setup}</a> · <a href="portfolio/README.md">${profile.pt.docLabels.setup}</a></sub>`,
     `</div>`,

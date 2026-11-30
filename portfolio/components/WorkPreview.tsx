@@ -1,10 +1,10 @@
 "use client";
-import Image from "next/image";
+import { EvidenceCover, type CoverData } from "./EvidenceCover";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Pause, Play } from "lucide-react";
 
-type Work = {title:string;year:string;role:string;context:string;cover:string;url:string};
-export function WorkPreview({items, view}:{items: Work[];view:string}) {
+type Work = {title:string;year:string;role:string;context:string;cover:CoverData;url:string};
+export function WorkPreview({items, view, total}:{items: Work[];view:string;total:number}) {
   const stage = useRef<HTMLDivElement>(null);
   const raf = useRef(0);
   const [active,setActive] = useState<number|null>(null);
@@ -23,11 +23,11 @@ export function WorkPreview({items, view}:{items: Work[];view:string}) {
     {items.map((item,i)=><a href={item.url} className="work-row" key={item.url} onPointerEnter={e=>{
       if(e.pointerType==="mouse"){track(e);setActive(i);}
     }}>
-      <div className="work-mobile-cover"><Image src={item.cover} alt="" width={600} height={375} unoptimized/></div>
+      <div className="work-mobile-cover"><EvidenceCover cover={item.cover} total={total}/></div>
       <h3>{item.title}</h3><span className="work-role">{item.role}</span><span className="work-year">{item.year}</span>
     </a>)}
     <div className="follow-position" ref={stage} aria-hidden="true"><div className="follow-preview" data-open={active !== null}>
-      {active !== null && <Image src={items[active].cover} alt="" width={340} height={230} unoptimized/>}<span>{view}</span>
+      {active !== null && <EvidenceCover cover={items[active].cover} total={total}/>}<span>{view}</span>
     </div></div>
   </div>;
 }

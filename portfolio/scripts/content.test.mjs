@@ -38,12 +38,11 @@ test("A curadoria preserva seis slugs e papéis confirmados nos dois idiomas", (
   for (const { slug, pt, en } of cases) {
     assert.deepEqual([pt.position, en.position], roles[slug], slug);
     assert.equal(pt.repo, en.repo, slug);
-    assert.equal(pt.cover, en.cover, slug);
     assert.deepEqual(pt.filters, en.filters, slug);
     assert.deepEqual(pt.metrics.map(metric => metric.value.replace(",", ".")), en.metrics.map(metric => metric.value), slug);
     if (slug !== "elevadores") list(pt.metrics, slug);
     for (const project of [pt, en]) {
-      strings(project, ["title", "category", "context", "summary", "position", "role", "year", "status", "repo", "cover"]);
+      strings(project, ["title", "category", "context", "summary", "position", "role", "year", "status", "repo"]);
       if ("team" in project) strings(project, ["team"]);
       assert.doesNotMatch(JSON.stringify(project), /n[ãa]o informad|not specified/i, slug);
       stringList(project.stack, slug);

@@ -57,6 +57,12 @@ export const profile = {
       { title: "EcoTrip", category: "Sustentabilidade", summary: "Agente que estima a pegada de carbono de viagens por modal e compara alternativas.", url: "https://github.com/pedrohpsantos/Ecotrip" },
     ],
     experimentsIntro: "Exploro agentes com Google ADK e pipelines multiagente com engenharia de prompt.",
+    offRecord: [
+      { emoji: "🪟", text: "Windows 11 por fora; a Resistência vive no <code>WSL-Alpine</code>." },
+      { emoji: "☕", text: "Combustível: café e rock." },
+      { emoji: "🏴‍☠️", text: "Jogador de CTF em formação. Faça ou não faça, tentativa não há: commits atômicos, lógica precisa." },
+    ],
+    quote: "Que o Código-Fonte esteja com você.",
     pillars: [
       { title: "IA aplicada com validação e rastreabilidade", body: "Respostas de modelos conferidas contra regras, fontes e evidências publicadas.", cases: ["fatura-aberta", "evidencia"] },
       { title: "Backend, processamento assíncrono e arquitetura", body: "Filas, contratos entre componentes e trilhas de auditoria para decisões revisáveis.", cases: ["conform-ia", "fatura-aberta"] },
@@ -107,6 +113,12 @@ export const profile = {
       { title: "EcoTrip", category: "Sustainability", summary: "An agent that estimates the carbon footprint of a trip by transport mode and compares alternatives.", url: "https://github.com/pedrohpsantos/Ecotrip" },
     ],
     experimentsIntro: "I explore agents built with Google ADK and multi-agent pipelines using prompt engineering.",
+    offRecord: [
+      { emoji: "🪟", text: "Windows 11 on the outside, the Resistance lives in <code>WSL-Alpine</code>." },
+      { emoji: "☕", text: "Fuel: coffee and rock." },
+      { emoji: "🏴‍☠️", text: "CTF player in training. \"Do or do not, there is no try\": atomic commits, precise logic." },
+    ],
+    quote: "May the Source be with you.",
     pillars: [
       { title: "Applied AI with validation and traceability", body: "Model outputs checked against rules, sources and published evidence.", cases: ["fatura-aberta", "evidencia"] },
       { title: "Backend, asynchronous processing and architecture", body: "Queues, contracts between components and audit trails for reviewable decisions.", cases: ["conform-ia", "fatura-aberta"] },

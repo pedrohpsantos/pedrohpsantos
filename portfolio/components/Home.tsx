@@ -7,8 +7,15 @@ import { type Locale, urlFor } from "../lib/site";
 import { SiteFrame } from "./SiteFrame";
 import { WorkPreview, PauseMotion } from "./WorkPreview";
 import { Experiments } from "./Experiments";
+import { EvidenceCover, coverOf } from "./EvidenceCover";
 
 type Pillar = { title: string; body: string; cases: string[] };
+type Note = { emoji: string; text: string };
+
+// Content strings may mark inline code with <code>…</code>; render it as elements, never as raw HTML.
+function withCode(text: string) {
+  return text.split(/<code>(.*?)<\/code>/).map((part, index) => index % 2 ? <code key={index}>{part}</code> : part);
+}
 type Metric = { value: string; label: string };
 
 function Globe() {
@@ -23,7 +30,8 @@ export function Home({lang}:{lang:Locale}) {
   preload("/portrait/pedro-400.avif", { as: "image", type: "image/avif", fetchPriority: "high" });
   const person = profile[lang];
   const words = ui[lang];
-  const projects = cases.map(entry => ({slug:entry.slug, ...entry[lang]}));
+  const projects = cases.map((entry, index) => ({slug:entry.slug, ...entry[lang], coverData: coverOf(entry[lang], index)}));
+  const total = projects.length;
   const titleOf = (slug: string) => projects.find(project => project.slug === slug)?.title ?? slug;
   const [main, others] = [projects.slice(0, 2), projects.slice(2)];
   const path = [person.experience[0], person.experience[1], person.experience[2], person.education[0]];
@@ -37,7 +45,7 @@ export function Home({lang}:{lang:Locale}) {
             <Image src="/portrait/pedro-400.webp" alt="" width={400} height={368} loading="eager" fetchPriority="high" unoptimized/>
           </picture>
         </div>
-        <div className="hero-location"><span>{words.based}<br/>{words.city}</span><Globe/></div>
+        <div className="hero-location"><span>{words.based}<br/>{words.city}<small className="hero-coords">{words.coords}</small></span><Globe/></div>
         <div className="hero-role"><ArrowDownRight aria-hidden="true" strokeWidth={1.4}/>
           <p>{words.occupation[0]}<br/>{words.occupation[1]}</p></div>
         <div className="marquee" aria-hidden="true"><div className="marquee-track">
@@ -63,7 +71,7 @@ export function Home({lang}:{lang:Locale}) {
             const url = urlFor(lang, "case", project.slug);
             return <article className="feature-card" key={project.slug} data-reveal>
               <a className="feature-cover" href={url} tabIndex={-1} aria-hidden="true">
-                <Image src={project.cover} alt="" width={800} height={500} unoptimized loading="lazy"/>
+                <EvidenceCover cover={project.coverData} total={total}/>
               </a>
               <p className="feature-context">{project.context} · {project.year}</p>
               <h3><a href={url}>{project.title}</a></h3>
@@ -79,7 +87,7 @@ export function Home({lang}:{lang:Locale}) {
       </section>
       <section className="selected container" aria-labelledby="selected-heading">
         <h2 id="selected-heading" className="section-label">{words.others}</h2>
-        <WorkPreview items={others.map(p=>({title:p.title,year:p.year,role:p.position,context:p.context,cover:p.cover,url:urlFor(lang,"case",p.slug)}))} view={words.view}/>
+        <WorkPreview total={total} items={others.map(p=>({title:p.title,year:p.year,role:p.position,context:p.context,cover:p.coverData,url:urlFor(lang,"case",p.slug)}))} view={words.view}/>
         <div className="more-work"><a href={urlFor(lang,"work")} className="pill outline" data-magnetic>{words.more}<sup>{projects.length}</sup></a></div>
       </section>
       <section className="pillars container" aria-labelledby="pillars-heading">
@@ -101,9 +109,16 @@ export function Home({lang}:{lang:Locale}) {
         <h2 className="section-label" id="experiments-heading">{words.experiments}</h2>
         <Experiments items={person.experiments} labels={{all: words.all, filter: words.filterExperiments}}/>
       </section>
+      <section className="off-record container" aria-labelledby="off-record-heading">
+        <h2 id="off-record-heading" className="section-label">{words.offRecord}</h2>
+        <ol>{(person.offRecord as Note[]).map((note, index) => <li key={note.emoji}>
+          <span aria-hidden="true">{String(index + 1).padStart(2, "0")} {note.emoji}</span><p>{withCode(note.text)}</p>
+        </li>)}</ol>
+        <blockquote>“{person.quote}”</blockquote>
+      </section>
       <div className="gallery" aria-hidden="true">
         {[projects.slice(0,3),projects.slice(3)].map((row,i) => <div key={i} className={`gallery-row row-${i}`}>
-          {[...row,...row].map((p,n) => <div className="gallery-tile" key={n}><Image src={p.cover} alt="" width={600} height={375} unoptimized loading="lazy"/></div>)}
+          {[...row,...row].map((p,n) => <div className="gallery-tile" key={n}><EvidenceCover cover={p.coverData} total={total}/></div>)}
         </div>)}
       </div>
       <div className="footer-curve" aria-hidden="true"><div/></div>

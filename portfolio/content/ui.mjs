@@ -20,7 +20,7 @@ export const ui = {
     requestDemo: "Solicitar demonstração", localRun: "Ver reprodução local", seeArchitecture: "Conhecer a arquitetura",
     seeCode: "Ver código", seeContribution: "Ver contribuição", openLive: "Acessar a plataforma", demoSubject: "Demonstração",
     diagram: "Diagrama da arquitetura", diagramHint: "Selecione uma etapa para destacá-la no diagrama.", simplified: "Visão simplificada",
-    progress: "Progresso de leitura",
+    progress: "Progresso de leitura", offRecord: "Fora do expediente", folio: "Folio © 2026 · Ed. 01", coords: "15°47′S 47°52′W",
   },
   en: {
     home: "Home", work: "Work", about: "About", contact: "Contact", resume: "Résumé",
@@ -43,6 +43,6 @@ export const ui = {
     requestDemo: "Request a demo", localRun: "See the local setup", seeArchitecture: "Explore the architecture",
     seeCode: "View code", seeContribution: "View contribution", openLive: "Open the platform", demoSubject: "Demo request",
     diagram: "Architecture diagram", diagramHint: "Select a stage to highlight it in the diagram.", simplified: "Simplified view",
-    progress: "Reading progress",
+    progress: "Reading progress", offRecord: "Off the record", folio: "Folio © 2026 · Ed. 01", coords: "15°47′S 47°52′W",
   },
 };

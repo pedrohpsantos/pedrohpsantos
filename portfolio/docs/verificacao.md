@@ -19,17 +19,17 @@ Throttling simulado (padrão do Lighthouse):
 | Rota e perfil | Performance | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Home, desktop | 100 | 100 | 96 | 63* | 246 ms | 0 | 15 ms |
-| Home, mobile | 94 | 100 | 100 | 63* | 2,62 s | 0 | 191 ms |
+| Home, mobile | 94 | 100 | 100 | 63* | 2,41 s | 0 | 209 ms |
 | Fatura Aberta, desktop | 100 | 100 | 100 | 63* | 225 ms | 0 | 49 ms |
-| Fatura Aberta, mobile | 90 | 100 | 100 | 63* | 2,46 s | 0 | 320 ms |
+| Fatura Aberta, mobile | 99 | 100 | 100 | 63* | 805 ms | 0 | 138 ms |
 
 \* O único item reprovado em SEO é `is-crawlable`, causado pelo `noindex` da prévia. Num build com `PORTFOLIO_URL` definido (feito só para a auditoria), home, `/en/` e Conform.IA tiveram SEO 100.
 
-Boas práticas 96 na home desktop: `image-size-responsive`, porque o retrato tem 400 px de origem.
+Boas práticas 96 na home desktop (rodada anterior): `image-size-responsive`, porque o retrato tem 400 px de origem.
 
 Throttling aplicado (`--throttling-method=devtools`, mobile): home 76 (LCP 1,76 s, TBT 1,1 s) e Fatura Aberta 70 (LCP 2,05 s, TBT 1,58 s). Nessa medição, outros programas mantinham a CPU em cerca de 46% de carga. Tarefas que não mudaram entre rodadas, como a hidratação do Next, levaram de 1,5 a 2 vezes mais tempo do que numa rodada anterior (Fatura Aberta 94, TBT 296 ms). Por isso, esses números refletem também a carga da máquina.
 
-A meta de Performance ≥ 95 no mobile não foi atingida (94 na home e 90 no case, simulado). O que sobra é sobretudo hidratação do framework e layout inicial. O INP de campo depende de tráfego real e está pendente.
+As capas dos cases passaram a ser geradas a partir dos dados de cada projeto (etapas, métrica, ano), sem imagens; as medianas mobile acima são posteriores a essa troca. A home mobile fica em 94, logo abaixo da meta de 95; o que sobra é sobretudo hidratação do framework e layout inicial. O INP de campo depende de tráfego real e está pendente.
 
 ## axe-core 4.14.1
 

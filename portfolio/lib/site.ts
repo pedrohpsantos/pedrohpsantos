@@ -9,7 +9,6 @@ const paths = {
 };
 export const publicOrigin = process.env.PORTFOLIO_URL?.trim() || null;
 export const siteOrigin = new URL(publicOrigin ?? "http://127.0.0.1:4173");
-export const version = "1.0";
 export function urlFor(lang: Locale, page: Page, slug = "") {
   return paths[lang][page] + (page === "case" && slug ? slug + "/" : "");
 }

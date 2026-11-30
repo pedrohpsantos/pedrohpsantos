@@ -7,6 +7,7 @@ import { type Locale, pageMeta, pdfFor, urlFor } from "../lib/site";
 import { SiteFrame } from "./SiteFrame";
 import { ArchitectureDiagram, ReadingProgress } from "./CaseExtras";
 import { Experiments } from "./Experiments";
+import { EvidenceCover, coverOf } from "./EvidenceCover";
 import "../app/inner.css";
 
 type IntroEntry = { title: string; org: string; period: string; body: string };
@@ -54,11 +55,11 @@ export function WorkPage({ lang }: LanguageProps) {
         <caption className="inner-visually-hidden">{words.archive}</caption>
         <thead><tr><th scope="col">{words.project}</th><th scope="col">{words.context}</th><th scope="col">{words.role}</th><th scope="col">{words.year}</th></tr></thead>
         <tbody>
-          {cases.map(({ slug, ...translation }) => {
+          {cases.map(({ slug, ...translation }, index) => {
             const project = translation[lang];
             return <tr key={slug} data-work-filters={project.filters.join(" ")}>
               <th scope="row"><a href={urlFor(lang, "case", slug)}>
-                <Image className="inner-work-cover" alt="" src={project.cover} width={800} height={500} unoptimized />
+                <span className="inner-work-cover"><EvidenceCover cover={coverOf(project, index)} total={cases.length}/></span>
                 <span>{project.title}</span>
               </a></th>
               <td><span className="inner-mobile-field">{words.context}</span>{project.context}</td>
@@ -120,7 +121,7 @@ export function ContactPage({ lang }: LanguageProps) {
   return <SiteFrame lang={lang} page="contact"><main id="conteudo" className="inner-page inner-contact">
     <div className="container">
       <div className="inner-contact-opening"><Portrait className="inner-contact-avatar"/>
-        <h1>{words.together.map(line => <span key={line}>{line}</span>)}</h1>
+        <h1>{words.together.map((line, index) => <span key={line} className={index ? "serif" : undefined}>{line}</span>)}</h1>
       </div>
       <div className="inner-contact-body"><p>{person.objective}</p>
         <div className="inner-contact-action"><a className="orb blue" href={`mailto:${person.email}`} data-magnetic>{words.talk}</a></div>
@@ -180,7 +181,7 @@ export async function ProjectPage({ lang, params }: LanguageProps & ProjectRoute
           </dl>
         </header>
         <div className={`inner-case-cover inner-cover-${slug}`}>
-          <Image src={project.cover} alt="" width={800} height={500} unoptimized loading="eager" fetchPriority="high" />
+          <EvidenceCover cover={coverOf(project, position)} total={cases.length}/>
         </div>
         <div className="container inner-case-text">
           <section className="inner-group inner-case-intro">
@@ -213,7 +214,7 @@ export async function ProjectPage({ lang, params }: LanguageProps & ProjectRoute
       <nav className="inner-next" aria-label={words.next}>
         <a className="container" href={urlFor(lang, "case", next.slug)}>
           <div><span className="inner-caption">{words.next}</span><strong>{next[lang].title}</strong></div>
-          <Image src={next[lang].cover} alt="" width={240} height={150} unoptimized />
+          <span className="inner-next-cover"><EvidenceCover cover={coverOf(next[lang], (position + 1) % cases.length)} total={cases.length}/></span>
         </a>
       </nav>
     </main>
