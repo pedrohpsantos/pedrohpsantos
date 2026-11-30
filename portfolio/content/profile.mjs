@@ -119,6 +119,22 @@ export const profile = {
       { emoji: "🏴‍☠️", text: "CTF player in training. \"Do or do not, there is no try\": atomic commits, precise logic." },
     ],
     quote: "May the Source be with you.",
+    readme: {
+      now: [
+        "AI Technology Residency (LabLivre/UnB + Instituto Eldorado): Tech Lead and project manager of **Fatura Aberta** (team of 6); Product Owner of **EvidencIA** (team of 5).",
+        "Web Developer with Heavens Studio: Pure Life Ministries Brasil on Cloudflare Pages, with Turnstile and a hash-based CSP.",
+      ],
+      more: [
+        { label: "auditor-12002", url: "https://github.com/verifyLex-org/auditor-12002", note: "auditable legislative-drafting review, local LLM (contributor)" },
+        { label: "Sonatlas", url: "https://github.com/sarahgleice/Sonatlas_nasa", note: "NASA precipitation data as sound" },
+        { label: "Pure Life docs", url: "https://github.com/purelifeministriesbrasil/documentation", note: "architecture, ADRs, runbooks, LGPD" },
+        { label: "Trello Coach", url: "https://github.com/pedrohpsantos/trello-coach-agent", note: "Google ADK agent" },
+        { label: "EcoTrip", url: "https://github.com/pedrohpsantos/Ecotrip", note: "carbon-footprint agent" },
+        { label: "eda1", url: "https://github.com/pedrohpsantos/eda1", note: "Data Structures 1 in C" },
+      ],
+      ai: "LLMs · RAG · agents (Google ADK) · OCR · Ollama · embeddings · evaluation harnesses",
+      offShort: ["🪟 WSL-Alpine inside Windows 11", "☕ coffee & rock", "🏴‍☠️ CTF in training"],
+    },
     pillars: [
       { title: "Applied AI with validation and traceability", body: "Model outputs checked against rules, sources and published evidence.", cases: ["fatura-aberta", "evidencia"] },
       { title: "Backend, asynchronous processing and architecture", body: "Queues, contracts between components and audit trails for reviewable decisions.", cases: ["conform-ia", "fatura-aberta"] },

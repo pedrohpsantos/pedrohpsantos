@@ -408,6 +408,16 @@ const english = {
   },
 };
 
+// One-line cards for the GitHub profile README (English). Each line restates facts already in this file.
+const cards = {
+  'fatura-aberta': { tagline: 'Auditable checker for residential electricity bills: OCR, RAG over sector regulations and a rules engine with versioned tariff tables.', highlight: '< 45 s average check in a local guided test (about 14 min before)' },
+  'conform-ia': { tagline: 'Open-source document-compliance platform for BNDES Public Consultation 01/2025: async queues, Maker-Checker review and an append-only audit trail.', highlight: '450 synthetic dossiers in the internal pilot · p95 41 s' },
+  edtech: { tagline: 'Academic research platform with Spring Boot, React and Terraform on GCP, tested end to end, under load, by mutation and for security.', highlight: '≈ 38 active users in a one-semester pilot' },
+  'ailab-facial': { tagline: 'Face-recognition attendance kiosk for a university makerspace: pgvector, presentation-attack detection and role-based row-level security.', highlight: 'FAR 0.4% · FRR 3.2% at cosine 0.62 (controlled evaluation)' },
+  evidencia: { tagline: 'Chrome extension (MV3) that splits YouTube captions into claims and retrieves published fact-checks, with a local LLM.', highlight: '93.5% accuracy · macro-F1 0.93 on Fake.br (linguistic classifier experiment)' },
+  elevadores: { tagline: 'Distributed control of three elevator cars on Raspberry Pi and ESP32: TCP/IP, adapted MODBUS with CRC-16/ARC and reconnection.', highlight: 'Co-authored with Carlos on an academic test bench' },
+};
+
 // How each case can be seen today. It selects the call to action and never implies a public demo that does not exist.
 // request: demo on request · local: reproducible locally · live: public site · closed: closed pilot · code: repository only.
 const demos = {
@@ -424,6 +434,7 @@ export const cases = portuguese.map(({ slug, ...pt }) => {
   const { sourceLabels, ...translation } = english[slug];
   const en = {
     ...translation,
+    card: cards[slug],
     stack: slug === 'elevadores' ? ['Python', 'TCP/IP', 'Adapted MODBUS RTU', 'Raspberry Pi', 'ESP32', 'PID'] : pt.stack,
     repo: pt.repo,
     sources: pt.sources.map(({ url }, index) => ({ label: sourceLabels[index], url })),

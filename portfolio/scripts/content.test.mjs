@@ -114,3 +114,15 @@ test("Chamadas de demonstração e pilares refletem a disponibilidade real e os 
     }
   }
 });
+
+test("Os textos curtos do README existem para cada case e para o perfil", () => {
+  for (const { slug, en } of cases) strings(en.card, ["tagline", "highlight"], slug);
+  const { readme } = profile.en;
+  stringList(readme.now, "now");
+  stringList(readme.offShort, "offShort");
+  assert.ok(typeof readme.ai === "string" && readme.ai.trim());
+  for (const item of readme.more) {
+    strings(item, ["label", "url", "note"]);
+    assert.equal(new URL(item.url).hostname, "github.com", item.label);
+  }
+});

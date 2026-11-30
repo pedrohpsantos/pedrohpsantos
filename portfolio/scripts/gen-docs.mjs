@@ -8,109 +8,89 @@ const readme = new URL("../../README.md", import.meta.url);
 const start = "<!-- gen:start -->";
 const end = "<!-- gen:end -->";
 
-// Visual layer of the GitHub profile. Every service below answered with real data when this was written;
-// text and facts come from content/, so the README cannot drift from the portfolio and the résumés.
+// Visual layer of the GitHub profile: one idea per block, few moving parts. Facts come from content/,
+// so the README cannot drift from the portfolio and the résumés. Every image service below answered when this was written.
 const user = "pedrohpsantos";
 const accent = "5A72F0";
 const site = profile.en.website;
-const casePath = { pt: "projetos", en: "en/projects" };
-const pdf = { pt: `${site}curriculo-pedro-santos.pdf`, en: `${site}resume-pedro-santos.pdf` };
+const pdf = `${site}resume-pedro-santos.pdf`;
 const typing = [
   "Applied AI & LLMs · RAG · Agents · OCR",
   "Tech Lead of Fatura Aberta @ AI Residency (UnB/Eldorado)",
   "Backend & AppSec · Python · FastAPI · TypeScript",
 ];
-// Icons limited to technologies named in the LinkedIn stack or used in the listed projects and in this portfolio.
-const icons = [
-  ["Languages", "py,ts,java,c,bash"],
-  ["Backend & Web", "fastapi,spring,react,nextjs,tailwind"],
-  ["Data", "postgres,redis"],
-  ["Infra & Tools", "docker,githubactions,terraform,gcp,cloudflare,linux,git,raspberrypi"],
-];
-const aiBadges = [["LLMs", "openai"], ["RAG", "databricks"], ["Agents · Google ADK", "google"], ["Ollama", "ollama"], ["OCR · Tesseract", "googledocs"], ["Embeddings", "huggingface"]];
+// Technologies named in the LinkedIn stack or used in the listed projects and in this portfolio.
+const icons = "py,ts,java,c,fastapi,spring,react,nextjs,postgres,redis,docker,githubactions,terraform,gcp,cloudflare,linux,raspberrypi";
 
 const q = value => encodeURIComponent(value);
 const cell = value => value.replaceAll("|", "\\|").replaceAll("\n", " ");
-const icon = name => `<img src="https://api.iconify.design/lucide/${name}.svg?color=%23${accent}" height="22" align="top" />`;
-const badge = (label, message, color, logo, logoColor = "white") =>
-  `https://img.shields.io/badge/${q(label).replaceAll("-", "--")}-${q(message).replaceAll("-", "--")}-${color}?style=for-the-badge&logo=${logo}&logoColor=${logoColor}`;
-const caseUrl = (locale, slug) => `${site}${casePath[locale]}/${slug}/`;
+const badge = (label, color, logo, url) =>
+  `<a href="${url}"><img src="https://img.shields.io/badge/${q(label)}-${color}?style=flat-square&logo=${logo}&logoColor=white" alt="${label}" /></a>`;
 
 function header() {
-  const capsule = `https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,55:1c1d20,100:455ce9&height=210&section=header`
-    + `&text=${q("Pedro Henrique Santos")}&fontSize=48&fontColor=ffffff&fontAlignY=36&animation=fadeIn`
-    + `&desc=${q("Software Engineering @ UnB · Applied AI & Backend")}&descSize=18&descAlignY=58&descAlign=50`;
-  const typed = `https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&duration=2800&pause=1200`
-    + `&color=${accent}&background=00000000&center=true&vCenter=true&width=720&lines=${typing.map(q).join(";")}`;
+  const capsule = `https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:455ce9&height=170&section=header`
+    + `&text=${q("Pedro Henrique Santos")}&fontSize=44&fontColor=ffffff&fontAlignY=34&animation=fadeIn`;
+  const typed = `https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=2800&pause=1200`
+    + `&color=${accent}&background=00000000&center=true&vCenter=true&width=640&lines=${typing.map(q).join(";")}`;
   const p = profile.en;
   return [
     `<div align="center">`,
     `  <img src="${capsule}" alt="Pedro Henrique Santos" width="100%" />`,
-    ``,
     `  <a href="${site}"><img src="${typed}" alt="${typing.join(" · ")}" /></a>`,
-    ``,
     `  <p>`,
-    `    <a href="${site}"><img src="${badge("Portfolio", "pedrohpsantos.github.io", "455CE9", "githubpages")}" alt="Portfolio" /></a>`,
-    `    <a href="${p.linkedin}"><img src="${badge("LinkedIn", "pedrohpsant0s", "0A66C2", "linkedin")}" alt="LinkedIn" /></a>`,
-    `    <a href="mailto:${p.email}"><img src="${badge("Email", "contato.pedrohpsantos", "1C1D20", "gmail", accent)}" alt="Email" /></a>`,
-    `    <a href="${pdf.en}"><img src="${badge("Résumé", "PDF · EN", "1C1D20", "readdotcv", accent)}" alt="Résumé (English)" /></a>`,
-    `    <a href="${pdf.pt}"><img src="${badge("Currículo", "PDF · PT", "1C1D20", "readdotcv", accent)}" alt="Currículo (português)" /></a>`,
-    `  </p>`,
-    `  <p>`,
-    `    <img src="https://img.shields.io/badge/${q("Based in")}-${q("Brasília, Brazil")}-0d1117?style=flat&logo=googlemaps&logoColor=${accent}" alt="Based in Brasília, Brazil" />`,
-    `    <img src="https://img.shields.io/badge/${q("Open to")}-${q("Internships · BR hybrid/remote · abroad")}-2ea043?style=flat" alt="Open to internships" />`,
-    `    <img src="https://komarev.com/ghpvc/?username=${user}&style=flat&color=${accent}&label=${q("Profile views")}" alt="Profile views" />`,
+    `    ${badge("Portfolio", "455CE9", "githubpages", site)}`,
+    `    ${badge("LinkedIn", "0A66C2", "linkedin", p.linkedin)}`,
+    `    ${badge("Email", "1C1D20", "gmail", `mailto:${p.email}`)}`,
+    `    ${badge("Résumé", "1C1D20", "readdotcv", pdf)}`,
     `  </p>`,
     `</div>`,
   ].join("\n");
 }
 
-function about() {
+function intro() {
   const p = profile.en;
-  const now = p.experience.slice(0, 2).map(item => `- 🛰️ **Now:** ${item.title} · ${item.org} (${item.period}).`);
   return [
-    `### ${icon("user-round")} About me`, "",
-    p.bio, "",
-    ...now,
-    `- 🧪 **Focus:** ${p.pillars.map(pillar => pillar.title).join(" · ")}.`,
-    `- 🛡️ **Second track:** Information Security at UniFatecie. Authentication, CSP, secret scanning and audit trails are design requirements, not afterthoughts.`,
-    `- 🎯 **Looking for:** ${p.objective.replace(/^I am seeking an? /, "").replace(/\.$/, "")}.`,
+    `${p.intro} ${p.objective}`, "",
+    `<sub>🇧🇷 Versão em português no [portfólio](${site}).</sub>`, "",
+    "#### 🛰️ Now", "", ...p.readme.now.map(line => `- ${line}`),
   ].join("\n");
 }
 
-function featured() {
-  const rows = cases.map(({ slug, en }) => {
-    const metric = en.metrics[0];
-    const highlight = metric ? `<br>📊 **${cell(metric.value)}** · ${cell(metric.label)}` : "";
-    return `| **[${cell(en.title)}](${caseUrl("en", slug)})**<br><sub>[code](${en.repo})</sub> | ${cell(en.summary)}${highlight} | ${cell(en.stack.join(" · "))} | ${cell(en.position)} |`;
-  });
+function work() {
+  const cardOf = ({ slug, en }) => [
+    `<td width="50%" valign="top">`, "",
+    `**[${cell(en.title)}](${site}en/projects/${slug}/)** · <sub>${cell(en.position)}</sub><br>`,
+    `${cell(en.card.tagline)}<br>`,
+    `<sub>📊 ${cell(en.card.highlight)} · [code](${en.repo})</sub>`, "",
+    `</td>`,
+  ].join("\n");
+  const rows = [];
+  for (let i = 0; i < cases.length; i += 2) rows.push(["<tr>", ...cases.slice(i, i + 2).map(cardOf), "</tr>"].join("\n"));
+  const more = profile.en.readme.more.map(item => `[${item.label}](${item.url}) <sub>${item.note}</sub>`).join(" · ");
   return [
-    `### ${icon("rocket")} Featured work`, "",
-    "| Project | What it does | Stack | My role |", "|---|---|---|---|", ...rows, "",
-    `<sub>Figures reported by the author; scope and conditions are described in each [case study](${site}en/work/).</sub>`,
+    "#### 🧭 Selected work", "",
+    "<table>", ...rows, "</table>", "",
+    `<sub>Figures reported by the author; scope and conditions in each [case study](${site}en/work/).</sub>`, "",
+    `**More on GitHub:** ${more}`,
   ].join("\n");
 }
 
-function stack() {
-  const rows = icons.map(([label, ids]) => `  <tr>\n    <td><b>${label}</b></td>\n    <td><img src="https://skillicons.dev/icons?i=${ids}&theme=dark" alt="${ids.replaceAll(",", ", ")}" /></td>\n  </tr>`);
-  const ai = aiBadges.map(([label, logo]) => `<img src="https://img.shields.io/badge/${q(label)}-0d1117?style=flat&logo=${logo}&logoColor=${accent}" alt="${label}" />`).join("\n      ");
+function toolbox() {
   return [
-    `### ${icon("swords")} Tech stack`, "",
-    "<table>", ...rows, `  <tr>\n    <td><b>AI</b></td>\n    <td>\n      ${ai}\n    </td>\n  </tr>`, "</table>",
+    "#### 🧰 Toolbox", "",
+    `<img src="https://skillicons.dev/icons?i=${icons}&perline=17&theme=dark" alt="${icons.replaceAll(",", ", ")}" />`, "",
+    `<sub>**AI:** ${profile.en.readme.ai}</sub>`,
   ].join("\n");
 }
 
-function stats() {
-  const colors = `bg_color=0d1117&title_color=${accent}&icon_color=${accent}&text_color=c9d1d9&border_color=30363d`;
-  const streak = `background=0d1117&ring=${accent}&fire=${accent}&currStreakLabel=${accent}&sideLabels=c9d1d9&dates=8b949e&currStreakNum=ffffff&sideNums=ffffff&stroke=30363d&border=30363d`;
+function activity() {
+  const colors = `bg_color=0d1117&title_color=${accent}&icon_color=${accent}&text_color=c9d1d9&hide_border=true`;
   const snake = `https://raw.githubusercontent.com/${user}/${user}/output/github-snake`;
   return [
-    `### ${icon("database-zap")} GitHub stats`, "",
+    "#### 📈 Activity", "",
     `<div align="center">`,
-    `  <img src="https://github-readme-stats.vercel.app/api?username=${user}&show_icons=true&include_all_commits=true&count_private=true&${colors}" height="170" alt="GitHub stats" />`,
-    `  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&layout=compact&langs_count=8&${colors}" height="170" alt="Most used languages" />`,
-    `  <br>`,
-    `  <img src="https://streak-stats.demolab.com?user=${user}&${streak}" alt="Contribution streak" />`,
+    `  <img src="https://github-readme-stats.vercel.app/api?username=${user}&show_icons=true&include_all_commits=true&count_private=true&hide_rank=true&${colors}" height="150" alt="GitHub stats" />`,
+    `  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&layout=compact&langs_count=6&${colors}" height="150" alt="Most used languages" />`,
     `  <br><br>`,
     `  <picture>`,
     `    <source media="(prefers-color-scheme: dark)" srcset="${snake}-dark.svg" />`,
@@ -121,40 +101,13 @@ function stats() {
   ].join("\n");
 }
 
-function credentials() {
+function footer() {
   const p = profile.en;
   return [
-    `### ${icon("award")} Certifications & languages`, "",
-    ...p.certifications.map(item => `- 🏅 ${item}`),
-    `- 🌎 ${p.languages.join(" · ")}`,
-  ].join("\n");
-}
-
-function portuguese() {
-  const p = profile.pt;
-  const l = p.docLabels;
-  const rows = cases.map(({ slug, pt }) => {
-    const metric = pt.metrics[0];
-    return `| [${cell(pt.title)}](${caseUrl("pt", slug)}) | ${cell(pt.position)} | ${metric ? `**${cell(metric.value)}** · ${cell(metric.label)}` : cell(pt.status)} |`;
-  });
-  return [
-    "<details>", "<summary>🇧🇷 Versão em português</summary>", "",
-    `**${p.headline}**`, "", p.bio, "", p.objective, "",
-    `[Portfólio](${site}) · [${l.pdfPt}](${pdf.pt}) · [${l.pdfEn}](${pdf.en}) · [LinkedIn](${p.linkedin}) · [${p.email}](mailto:${p.email})`, "",
-    `#### ${l.now}`, "", ...p.experience.slice(0, 2).map(item => `- **${item.title}** · ${item.org} (${item.period}). ${item.body}`), "",
-    `#### ${l.projects}`, "", `| ${l.project} | ${l.role} | ${l.result} |`, "| --- | --- | --- |", ...rows, "",
-    `<sub>Dados informados pelo autor; escopo e condições em cada estudo de caso.</sub>`, "",
-    "</details>",
-  ].join("\n");
-}
-
-function footer() {
-  return [
-    `### ${icon("dices")} Off the record`, "", ...profile.en.offRecord.map(item => `- ${item.emoji} ${item.text}`), "",
     `<div align="center">`,
-    `  <h3><i>"${profile.en.quote}"</i></h3>`,
-    `  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:455ce9,45:1c1d20,100:0d1117&height=110&section=footer" alt="" width="100%" />`,
-    `  <sub><a href="portfolio/README.md">${profile.en.docLabels.setup}</a> · <a href="portfolio/README.md">${profile.pt.docLabels.setup}</a></sub>`,
+    `  <sub>${p.readme.offShort.join(" · ")} · ${p.certifications.slice(0, 2).join(" · ")}</sub>`,
+    `  <h4><i>${p.quote}</i></h4>`,
+    `  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:455ce9,100:0d1117&height=90&section=footer" alt="" width="100%" />`,
     `</div>`,
   ].join("\n");
 }
@@ -165,7 +118,7 @@ export function generatedReadme(existing) {
   if (from < 0 || to < from || existing.lastIndexOf(start) !== from || existing.lastIndexOf(end) !== to) {
     throw new Error("O README deve conter um único par de marcadores gen:start e gen:end em ordem.");
   }
-  const content = [header(), "<br>", about(), "---", featured(), "---", stack(), "---", stats(), "---", credentials(), "", portuguese(), "---", footer()].join("\n\n");
+  const content = [header(), intro(), work(), toolbox(), activity(), footer()].join("\n\n");
   return existing.slice(0, from) + start + "\n\n" + content + "\n\n" + existing.slice(to);
 }
 
