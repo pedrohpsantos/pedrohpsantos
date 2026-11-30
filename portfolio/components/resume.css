@@ -32,7 +32,11 @@
 .cv-sub { font-size: .92rem; }
 .cv-group { margin-top: .2rem; }
 .cv-link { font-size: .85rem; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; }
-.cv-row .cv-link { flex: 0 1 auto; }
+/* If title and address do not fit together, the address drops to its own line. */
+.cv-group > .cv-row { flex-wrap: wrap; }
+.cv-row .cv-link { flex: none; margin-left: auto; }
+/* From tablet width up the address never breaks in the middle; on phones it may wrap instead of overflowing the page. */
+@media (min-width: 42rem) { .cv-row .cv-link { white-space: nowrap; } }
 .cv-bullets { list-style: none; padding: 0 0 0 1rem; margin-top: .1rem; }
 .cv-bullets li { display: flex; gap: .45rem; font-size: .95rem; }
 .cv-dot { flex: none; }
