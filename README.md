@@ -1,5 +1,3 @@
-<!-- gen:start -->
-
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:455ce9&height=170&section=header&text=Pedro%20Henrique%20Santos&fontSize=44&fontColor=ffffff&fontAlignY=34&animation=fadeIn" alt="Pedro Henrique Santos" width="100%" />
   <a href="https://pedrohpsantos.github.io/pedrohpsantos/"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=2800&pause=1200&color=5A72F0&background=00000000&center=true&vCenter=true&width=640&lines=Applied%20AI%20%26%20LLMs%20%C2%B7%20RAG%20%C2%B7%20Agents%20%C2%B7%20OCR;Tech%20Lead%20of%20Fatura%20Aberta%20%40%20AI%20Residency%20(UnB%2FEldorado);Backend%20%26%20AppSec%20%C2%B7%20Python%20%C2%B7%20FastAPI%20%C2%B7%20TypeScript" alt="Applied AI & LLMs · RAG · Agents · OCR · Tech Lead of Fatura Aberta @ AI Residency (UnB/Eldorado) · Backend & AppSec · Python · FastAPI · TypeScript" /></a>
@@ -132,9 +130,5 @@ Distributed control of three elevator cars on Raspberry Pi and ESP32: TCP/IP, ad
 <div align="center">
   <sub>🪟 WSL-Alpine inside Windows 11 · ☕ coffee & rock · 🏴‍☠️ CTF in training · Do Prompt ao Agente — CI&T · Rust AI Developer — Bootcamp Santander 2026</sub>
   <h4><i>May the Source be with you.</i></h4>
-  <img src="https://media.giphy.com/media/xTiIzJSKB4l7xTouE8/giphy.gif" width="600" alt="Obi-Wan Kenobi saying Hello there" />
-  <br>
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:455ce9,100:0d1117&height=90&section=footer" alt="" width="100%" />
 </div>
-
-<!-- gen:end -->
