@@ -119,7 +119,8 @@ Distributed control of three elevator cars on Raspberry Pi and ESP32: TCP/IP, ad
 #### 📈 Activity
 
 <div align="center">
-  <img src="github-metrics.svg" alt="GitHub metrics: activity, repositories, languages and contribution calendar" />
+  <img src="profile-summary-card-output/github_dark/4-productive-time.svg" alt="Productive time: commits by hour of the day" />
+  <img src="profile-summary-card-output/github_dark/2-most-commit-language.svg" alt="Top languages by commit" />
   <br><br>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pedrohpsantos/pedrohpsantos/output/github-snake-dark.svg" />
@@ -131,6 +132,8 @@ Distributed control of three elevator cars on Raspberry Pi and ESP32: TCP/IP, ad
 <div align="center">
   <sub>🪟 WSL-Alpine inside Windows 11 · ☕ coffee & rock · 🏴‍☠️ CTF in training · Do Prompt ao Agente — CI&T · Rust AI Developer — Bootcamp Santander 2026</sub>
   <h4><i>May the Source be with you.</i></h4>
+  <img src="https://media.giphy.com/media/xTiIzJSKB4l7xTouE8/giphy.gif" width="600" alt="Obi-Wan Kenobi saying Hello there" />
+  <br>
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:455ce9,100:0d1117&height=90&section=footer" alt="" width="100%" />
 </div>
 

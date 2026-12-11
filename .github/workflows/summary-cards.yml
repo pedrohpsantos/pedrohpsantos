@@ -1,0 +1,37 @@
+# Regenerates the github_dark profile summary cards shown in README.md and commits them to main
+# under profile-summary-card-output/github_dark/. The cards only read public data, so the built-in
+# GITHUB_TOKEN is enough and no personal access token is handed to the third-party action.
+name: Profile summary cards
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/summary-cards.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: summary-cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Generate cards
+        uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          BRANCH_NAME: main
+          TIME_ZONE: America/Sao_Paulo
+          THEME: github_dark

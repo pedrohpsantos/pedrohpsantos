@@ -101,11 +101,13 @@ function toolbox() {
 
 function activity() {
   const snake = `https://raw.githubusercontent.com/${user}/${user}/output/github-snake`;
+  const cards = "profile-summary-card-output/github_dark";
   return [
     "#### 📈 Activity", "",
     `<div align="center">`,
-    // Committed to this repository by .github/workflows/metrics.yml (lowlighter/metrics), so it renders without a third-party API.
-    `  <img src="github-metrics.svg" alt="GitHub metrics: activity, repositories, languages and contribution calendar" />`,
+    // Committed to this repository daily by .github/workflows/summary-cards.yml, so they render without a third-party API.
+    `  <img src="${cards}/4-productive-time.svg" alt="Productive time: commits by hour of the day" />`,
+    `  <img src="${cards}/2-most-commit-language.svg" alt="Top languages by commit" />`,
     `  <br><br>`,
     `  <picture>`,
     `    <source media="(prefers-color-scheme: dark)" srcset="${snake}-dark.svg" />`,
@@ -122,6 +124,8 @@ function footer() {
     `<div align="center">`,
     `  <sub>${p.readme.offShort.join(" · ")} · ${p.certifications.slice(0, 2).join(" · ")}</sub>`,
     `  <h4><i>${p.quote}</i></h4>`,
+    `  <img src="https://media.giphy.com/media/xTiIzJSKB4l7xTouE8/giphy.gif" width="600" alt="Obi-Wan Kenobi saying Hello there" />`,
+    `  <br>`,
     `  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:455ce9,100:0d1117&height=90&section=footer" alt="" width="100%" />`,
     `</div>`,
   ].join("\n");
