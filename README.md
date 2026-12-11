@@ -11,14 +11,19 @@
   </p>
 </div>
 
-I build software to check electricity bills, investigate claims and review documents. In each project, I care about how someone can verify the result. I am seeking a Software Engineering and AI internship, hybrid or remote in Brazil, or remote or on-site abroad.
+I build AI that shows where every answer comes from: the regulation behind an electricity bill, the fact-check behind a claim, the quote behind a decision.
+
+Most of my projects put a language model next to something it cannot bluff: official tariff tables, published fact-checks, the text of a PDF. The model drafts; rules, retrieval and tests decide what reaches the reader.
+
+🎯 **Open to Software Engineering and AI internships: hybrid or remote in Brazil, remote or on-site abroad.**
 
 <sub>🇧🇷 Versão em português no [portfólio](https://pedrohpsantos.github.io/pedrohpsantos/).</sub>
 
 #### 🛰️ Now
 
-- AI Technology Residency (LabLivre/UnB + Instituto Eldorado): Tech Lead and project manager of **Fatura Aberta** (team of 6); Product Owner of **EvidencIA** (team of 5).
-- Web Developer with Heavens Studio: Pure Life Ministries Brasil on Cloudflare Pages, with Turnstile and a hash-based CSP.
+- **AI Technology Residency** (LabLivre/UnB + Instituto Eldorado): Tech Lead and project manager of **Fatura Aberta**, an auditable electricity-bill checker (team of 6). Previously Product Owner of **EvidencIA** (team of 5).
+- **Web Developer with Heavens Studio:** took Pure Life Ministries Brasil to production on Cloudflare Pages, with Turnstile, a hash-based CSP and forms wired to the production API.
+- **Teaching Assistant at UnB:** Data Structures 1 in C (lists, trees, pointers and memory).
 
 #### 🧭 Selected work
 
@@ -114,8 +119,7 @@ Distributed control of three elevator cars on Raspberry Pi and ESP32: TCP/IP, ad
 #### 📈 Activity
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=pedrohpsantos&show_icons=true&include_all_commits=true&count_private=true&hide_rank=true&bg_color=0d1117&title_color=5A72F0&icon_color=5A72F0&text_color=c9d1d9&hide_border=true" height="150" alt="GitHub stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=pedrohpsantos&layout=compact&langs_count=6&bg_color=0d1117&title_color=5A72F0&icon_color=5A72F0&text_color=c9d1d9&hide_border=true" height="150" alt="Most used languages" />
+  <img src="github-metrics.svg" alt="GitHub metrics: activity, repositories, languages and contribution calendar" />
   <br><br>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pedrohpsantos/pedrohpsantos/output/github-snake-dark.svg" />

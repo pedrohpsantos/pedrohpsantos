@@ -59,7 +59,9 @@ function header() {
 function intro() {
   const p = profile.en;
   return [
-    `${p.intro} ${p.objective}`, "",
+    p.intro, "",
+    p.readme.pitch, "",
+    `🎯 **${p.objective}**`, "",
     `<sub>🇧🇷 Versão em português no [portfólio](${site}).</sub>`, "",
     "#### 🛰️ Now", "", ...p.readme.now.map(line => `- ${line}`),
   ].join("\n");
@@ -98,13 +100,12 @@ function toolbox() {
 }
 
 function activity() {
-  const colors = `bg_color=0d1117&title_color=${accent}&icon_color=${accent}&text_color=c9d1d9&hide_border=true`;
   const snake = `https://raw.githubusercontent.com/${user}/${user}/output/github-snake`;
   return [
     "#### 📈 Activity", "",
     `<div align="center">`,
-    `  <img src="https://github-readme-stats.vercel.app/api?username=${user}&show_icons=true&include_all_commits=true&count_private=true&hide_rank=true&${colors}" height="150" alt="GitHub stats" />`,
-    `  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&layout=compact&langs_count=6&${colors}" height="150" alt="Most used languages" />`,
+    // Committed to this repository by .github/workflows/metrics.yml (lowlighter/metrics), so it renders without a third-party API.
+    `  <img src="github-metrics.svg" alt="GitHub metrics: activity, repositories, languages and contribution calendar" />`,
     `  <br><br>`,
     `  <picture>`,
     `    <source media="(prefers-color-scheme: dark)" srcset="${snake}-dark.svg" />`,
